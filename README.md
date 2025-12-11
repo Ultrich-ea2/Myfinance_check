@@ -43,4 +43,4 @@ Open `index.html` directly or serve the folder with any static server (e.g., `py
 - Encrypted exports (`type: "encrypted-profile"`, AES-GCM via Web Crypto) when a profile password is set
 
 ## License
-No license is included by default. Add one if you plan to distribute or open-source the project.
+UEA2
