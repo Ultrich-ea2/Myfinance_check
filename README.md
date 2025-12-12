@@ -1,46 +1,72 @@
 # MyFinance Check
 
-A polished, single-page personal finance cockpit built with vanilla HTML/CSS/JS. Everything runs in the browser—no backend required.
+Your personal finance cockpit — clean, fast, and fully local.
 
-![Interface Preview](photos/max_profil.png)
+MyFinance Check is a polished single‑page app built with vanilla HTML/CSS/JS. Track income, expenses, and credits; see instant monthly KPIs and a 12‑month outlook — all in your browser, with no backend.
 
-## Overview
-MyFinance Check gives a quick, visual snapshot of monthly finances, combining incomes, fixed expenses, and credit schedules into a clear dashboard. Profiles are stored locally; optional password protection and encrypted exports keep data private.
+Live demo: https://ultrich-ea2.github.io/Myfinance_check/
 
-## Core Features
-- Multi-profile support with avatars and optional profile passwords
-- Base and display currency selection with auto FX refresh and offline fallbacks
-- Income tracking (monthly, yearly, one-off) with date ranges
-- Expense tracking with categories (rent, mobile, food, transport, insurance, other; monthly or one-off)
-- Credit tracking with installments, interest, and remaining volume
-- Summary KPIs plus doughnut, line, and bar charts powered by Chart.js
-- 12-month forecast table showing income, expenses, credits, and savings trajectory
-- Theme toggle (dark/light) and responsive layout
+![MyFinance Check — preview](photos/max_profil.png)
 
-## Tech Stack
-- HTML, CSS (`css/styles.css`), JavaScript (`js/app.js`)
-- Chart.js for visualizations
-- LocalStorage for persistence; optional password-based encryption (Web Crypto API)
+## Why this exists
+- **Clarity in one screen**: income, fixed costs, credit payments, and savings potential.
+- **Local-first privacy**: profiles are stored in your browser (LocalStorage).
+- **Practical forecasting**: see how the next 12 months evolve.
 
-## Project Structure
-- `index.html` — application shell and layout
-- `css/styles.css` — styling, themes, and layout system
-- `js/app.js` — state management, profile logic, FX handling, charts, and rendering
-- `photos/` — UI assets (includes `max_profil.png` demo screenshot)
+## Features
+- Multiple profiles with avatar selection
+- Optional profile password (used for encrypted export)
+- Base + display currency, automatic FX refresh with offline fallback
+- Incomes: monthly / yearly / one-time, optional start & end dates
+- Expenses: categories, monthly or one-time, optional start & end dates
+- Credits: installments, interest rate, remaining volume
+- Charts (Chart.js): budget split, savings trend, remaining credit volume
+- Monthly table: 12‑month forecast (income, expenses, credits, savings)
+- Dark / light theme toggle, responsive layout
 
-## Data Model (per profile)
-- `currency`, `displayCurrencyCode`, `currencies[]` with `rateToBase`
-- `incomes[]`: `label`, `amount`, `frequency` (`monthly|yearly|once`), `currencyCode`, optional start/end dates
-- `expenses[]`: category, label, amount, frequency (`monthly|once`), currencyCode, optional start/end
-- `credits[]`: name, lender, startDate, monthlyRate, totalInstallments, interestRate, currencyCode
-- Optional `avatarId`, `passwordHash`, `passwordSalt` for protected profiles
+## Quick start
 
-## Getting Started
-Open `index.html` directly or serve the folder with any static server (e.g., `python -m http.server 8000`) and visit `http://localhost:8000`.
+### Option 0 — use the hosted version
+Open the live demo: https://ultrich-ea2.github.io/Myfinance_check/
 
-## Export / Import
-- Plain JSON exports (`type: "plain-profile"`) for quick backups
-- Encrypted exports (`type: "encrypted-profile"`, AES-GCM via Web Crypto) when a profile password is set
+### Option A — open locally
+You can open `index.html` directly.
+
+### Option B — run a tiny local server (recommended)
+Some browsers apply stricter rules when opening files directly. A local server avoids that.
+
+```bash
+python -m http.server 8000
+```
+
+Then open `http://localhost:8000`.
+
+## How to use
+1. Create a **profile** (name + base currency).
+2. Add your **currencies** (optional) and refresh exchange rates.
+3. Add **income** entries (salary, side job, bonus, one‑offs).
+4. Add **expenses** (rent, mobile, groceries, insurance, etc.).
+5. Add **credits** (monthly rate, installments, interest).
+6. Check the dashboard cards, charts, and the 12‑month table.
+
+## Import / export (backups)
+- Export a profile anytime as a JSON backup.
+- If a profile password is set, exports can be **encrypted** (Web Crypto / AES‑GCM).
+
+## Languages
+The UI supports **English / French / German** via the in‑app language switch.
+
+## Project structure
+- `index.html` — UI layout
+- `css/styles.css` — styles & themes
+- `js/app.js` — state, calculations, charts, rendering, i18n
+- `photos/` — icons & screenshots
+
+## Privacy & data
+- All data is stored locally in your browser (LocalStorage).
+- Clearing site data or using a different browser/device will remove/separate local profiles.
+- For long‑term backups, use export.
+
 
 ## License
 UEA2
