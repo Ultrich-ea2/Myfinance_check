@@ -1,7 +1,592 @@
 (() => {
+  const APP_BUILD_ID = "";
+  try {
+    if (APP_BUILD_ID) {
+      window.__BUDGET_STUDIO_BUILD__ = APP_BUILD_ID;
+      console.info("[Budget Studio] build", APP_BUILD_ID);
+    }
+  } catch (e) {}
+
   const STORAGE_KEY = "kreditDashboard_v2";
   const THEME_KEY = "kreditDashboard_theme";
+  const LANG_KEY = "kreditDashboard_lang";
   const FX_API_URL = "https://api.exchangerate.host/latest";
+
+  const I18N = {
+    en: {
+      brandSubtitle: "Your personal finance cockpit",
+      newProfileTitle: "New profile",
+      profileNameLabel: "Profile name",
+      profileNamePlaceholder: "Name",
+      baseCurrencyLabel: "Base currency",
+      profileAvatarLabel: "Profile avatar",
+      profilePasswordLabel: "Profile password",
+      profilePasswordPlaceholder: "Min. 4 characters",
+      profilePasswordConfirmLabel: "Repeat password",
+      profilePasswordConfirmPlaceholder: "Enter again",
+      createProfileBtn: "Create profile",
+      profilesTitle: "Profiles",
+      sidebarFooterLine1: "All data is stored locally in your browser.",
+      sidebarFooterLine2: "Exported profiles can be encrypted.",
+      displayCurrencyLabel: "Display currency",
+      themeToggleAria: "Toggle dark/light",
+      themeToggleAlt: "Toggle theme",
+      changeAvatarBtn: "Change avatar",
+      profilePasswordBtn: "Profile password",
+      importBtn: "Import",
+      exportBtn: "Export",
+      deleteProfileBtn: "Delete profile",
+      summaryIncomeTitle: "Income / month (display)",
+      summaryIncomeHint: "All income converted into the display currency.",
+      summaryExpensesTitle: "Fixed costs / month",
+      summaryExpensesHint: "Rent, phone, groceries …",
+      summaryCreditsTitle: "Credit payments / month",
+      summaryCreditsHint: "Sum of all active credits",
+      summarySavingsTitle: "Savings potential",
+      currenciesTitle: "Currencies",
+      refreshRatesTitle: "Refresh exchange rates",
+      currencyCodeLabel: "Code",
+      currencyRateLabel: "Rate",
+      addCurrencyBtn: "Add currency",
+      ratesHint: "Exchange rates are loaded automatically via an online API (with offline fallback).",
+      incomeTitle: "Income",
+      incomeDescLabel: "Description",
+      incomeDescPlaceholder: "e.g. Salary",
+      amountLabel: "Amount",
+      currencyLabel: "Currency",
+      frequencyLabel: "Frequency",
+      freqMonthly: "monthly",
+      freqYearly: "yearly",
+      freqOnce: "one-time",
+      startDateLabel: "Start date",
+      endDateLabel: "End date",
+      addIncomeBtn: "Add income",
+      expensesTitle: "Expenses",
+      categoryLabel: "Category",
+      catRent: "Rent (housing)",
+      catMobile: "Mobile",
+      catFood: "Food / groceries",
+      catTransport: "Transport",
+      catInsurance: "Insurance",
+      catOther: "Other",
+      expenseDescPlaceholder: "Optional (e.g. Netflix)",
+      addExpenseBtn: "Add expense",
+      creditsTitle: "Credits",
+      creditNameLabel: "Name",
+      creditNamePlaceholder: "e.g. Car loan",
+      creditLenderLabel: "Bank / lender",
+      creditLenderPlaceholder: "e.g. Bank",
+      startLabel: "Start",
+      creditRateLabel: "Payment / month",
+      creditInstallmentsLabel: "Installments",
+      creditInterestLabel: "Interest rate p.a. (%)",
+      creditInterestPlaceholder: "e.g. 4.5",
+      creditCurrencyLabel: "Credit currency",
+      addCreditBtn: "Add credit",
+      chartBudgetTitle: "Monthly budget (display currency)",
+      chartForecastTitle: "Savings forecast (12 months)",
+      chartCreditsTitle: "Credit volume (remaining, display)",
+      monthlyOverviewTitle: "Monthly overview",
+      thMonth: "Month",
+      thCredits: "Credits",
+      thFixed: "Fixed costs",
+      thTotal: "Total expenses",
+      thSavings: "Savings",
+      thStatus: "Status",
+      avatarModalTitle: "Choose avatar",
+      closeBtnAria: "Close",
+      cancelBtn: "Cancel",
+      badgeEnterIncome: "Please add income.",
+      badgeDeficit: "Deficit – expenses exceed income.",
+      badgeDebtHigh: "High debt ratio ({pct} %)",
+      badgeVeryHealthy: "Very healthy savings level ({pct} %)",
+      badgeOkSavings: "OK, savings rate {pct} %",
+      languageLabel: "Language",
+      noAvatarShort: "None",
+      avatarNone: "No avatar",
+      avatarNoneCircle: "Ø",
+      avatarNoneLabel: "None",
+      errPasswordMin: "Please set a password with at least 4 characters.",
+      errPasswordMismatch: "Passwords do not match.",
+      errSelectProfileFirst: "Please select a profile first.",
+      errBrowserCrypto: "Your browser does not support secure password hashing. It will be stored in a simple way.",
+      promptNewPassword: "Enter a new profile password (min. 4 characters):",
+      errPasswordTooShort: "Password is too short.",
+      promptConfirmPassword: "Re-enter the password to confirm:",
+      okPasswordUpdated: "Password was set/updated.",
+      confirmDeleteProfile: "Delete profile \"{name}\" and all its data?",
+      errCreateProfileFirst: "Please create a profile first.",
+      errCreateAndSelectProfileFirst: "Please create and select a profile first.",
+      errBaseCurrencyNotRemovable: "Base currency cannot be removed.",
+      errOnceIncomeNeedsDate: "Please enter a date for the one-time income.",
+      errOnceExpenseNeedsDate: "Please enter a date for the one-time expense.",
+      emptyProfiles: "No profiles yet. Create one on the left.",
+      noProfileSelected: "No profile selected",
+      noProfileMeta:
+        "Select a profile on the left. For password-protected profiles you need to enter the password.",
+      cumulativeSavedPrefix: "Saved so far: ",
+      emptyIncomes: "No income entries yet.",
+      emptyExpenses: "No expense entries yet. Add rent, phone, groceries, etc.",
+      emptyCredits: "No credits yet.",
+      dash: "–",
+
+      profileLockWithPw: "with password",
+      profileLockWithoutPw: "without password",
+      headerLockUnlocked: "password-protected (unlocked)",
+      headerLockNone: "no password",
+      headerMeta: "Base currency: {base} • Display: {display} • {lock}{build}",
+      buildSuffix: " • build {id}",
+
+      currencyAlt: "Currency",
+      currencyBaseSuffix: " (base)",
+      currencyMetaBaseUnit: "1 base currency",
+      currencyMetaRate: "1 {code} ≈ {rate} {base}",
+      currencyAmountBase: "Base",
+      currencyAmountAutoRate: "Auto-rate",
+      remove: "Remove",
+
+      incomeDefaultLabel: "Income",
+      expenseDefaultLabel: "Expense",
+      creditDefaultLabel: "Credit",
+
+      freqMonthlyShort: "monthly",
+      freqYearlyShort: "yearly",
+      freqOnceShort: "one-time",
+      perMonthDisplaySuffix: "/month (current display)",
+
+      itemTitleIncome: "Income: {label}\nAmount: {amount}\nFrequency: {freq}\nStart: {start}\nEnd: {end}",
+      itemTitleExpense:
+        "Expense: {label}\nAmount: {amount}\nCategory: {category}\nFrequency: {freq}\nStart: {start}\nEnd: {end}",
+      itemTitleCredit:
+        "Credit: {name}\nLender: {lender}\nPayment: {payment}\nInstallments (total): {installments}\nInterest p.a.: {interest} %\nStart: {start}\nEnd: {end}\nRemaining volume: {remaining}",
+
+      creditUnknownLender: "unknown lender",
+      creditMeta: "{lender} • Start {start} • Remaining: {remainingInstallments} installments until {end}",
+      creditPerMonth: "{amount} / month",
+      creditRemainingVolume: "Remaining volume: {amount}",
+      creditTotalInterest: "Total interest: {amount}",
+
+      tableStatusDeficit: "Deficit",
+      tableStatusPlus: "Plus",
+      tableTitleCumulative: "Cumulative savings through {month}: {amount}",
+
+      chartLabelCredits: "Credits",
+      chartLabelFixedCosts: "Fixed costs",
+      chartLabelSavings: "Savings",
+      chartLineSavingsLabel: "Savings",
+      chartBarCreditRemainingLabel: "Remaining volume (display)",
+      chartWarnNotLoaded: "Chart.js not loaded."
+    },
+    fr: {
+      brandSubtitle: "Votre cockpit financier personnel",
+      newProfileTitle: "Nouveau profil",
+      profileNameLabel: "Nom du profil",
+      profileNamePlaceholder: "Nom",
+      baseCurrencyLabel: "Devise de base",
+      profileAvatarLabel: "Avatar du profil",
+      profilePasswordLabel: "Mot de passe du profil",
+      profilePasswordPlaceholder: "Min. 4 caractères",
+      profilePasswordConfirmLabel: "Répéter le mot de passe",
+      profilePasswordConfirmPlaceholder: "Saisir à nouveau",
+      createProfileBtn: "Créer le profil",
+      profilesTitle: "Profils",
+      sidebarFooterLine1: "Toutes les données sont stockées localement dans votre navigateur.",
+      sidebarFooterLine2: "Les profils exportés peuvent être chiffrés.",
+      displayCurrencyLabel: "Devise d’affichage",
+      themeToggleAria: "Basculer clair/sombre",
+      themeToggleAlt: "Basculer le thème",
+      changeAvatarBtn: "Changer d’avatar",
+      profilePasswordBtn: "Mot de passe",
+      importBtn: "Importer",
+      exportBtn: "Exporter",
+      deleteProfileBtn: "Supprimer le profil",
+      summaryIncomeTitle: "Revenus / mois (affichage)",
+      summaryIncomeHint: "Tous les revenus convertis dans la devise d’affichage.",
+      summaryExpensesTitle: "Charges fixes / mois",
+      summaryExpensesHint: "Loyer, téléphone, courses …",
+      summaryCreditsTitle: "Mensualités / mois",
+      summaryCreditsHint: "Somme de tous les crédits actifs",
+      summarySavingsTitle: "Potentiel d’épargne",
+      currenciesTitle: "Devises",
+      refreshRatesTitle: "Actualiser les taux",
+      currencyCodeLabel: "Code",
+      currencyRateLabel: "Taux",
+      addCurrencyBtn: "Ajouter une devise",
+      ratesHint: "Les taux sont chargés automatiquement via une API en ligne (avec secours hors ligne).",
+      incomeTitle: "Revenus",
+      incomeDescLabel: "Description",
+      incomeDescPlaceholder: "ex. Salaire",
+      amountLabel: "Montant",
+      currencyLabel: "Devise",
+      frequencyLabel: "Fréquence",
+      freqMonthly: "mensuel",
+      freqYearly: "annuel",
+      freqOnce: "ponctuel",
+      startDateLabel: "Date de début",
+      endDateLabel: "Date de fin",
+      addIncomeBtn: "Ajouter un revenu",
+      expensesTitle: "Dépenses",
+      categoryLabel: "Catégorie",
+      catRent: "Loyer (logement)",
+      catMobile: "Mobile",
+      catFood: "Alimentation / courses",
+      catTransport: "Transport",
+      catInsurance: "Assurance",
+      catOther: "Autre",
+      expenseDescPlaceholder: "Optionnel (ex. Netflix)",
+      addExpenseBtn: "Ajouter une dépense",
+      creditsTitle: "Crédits",
+      creditNameLabel: "Nom",
+      creditNamePlaceholder: "ex. Crédit auto",
+      creditLenderLabel: "Banque / organisme",
+      creditLenderPlaceholder: "ex. Banque",
+      startLabel: "Début",
+      creditRateLabel: "Mensualité / mois",
+      creditInstallmentsLabel: "Nombre de mensualités",
+      creditInterestLabel: "Taux d’intérêt annuel (%)",
+      creditInterestPlaceholder: "ex. 4.5",
+      creditCurrencyLabel: "Devise du crédit",
+      addCreditBtn: "Ajouter un crédit",
+      chartBudgetTitle: "Budget mensuel (devise d’affichage)",
+      chartForecastTitle: "Prévision d’épargne (12 mois)",
+      chartCreditsTitle: "Volume de crédit (reste, affichage)",
+      monthlyOverviewTitle: "Aperçu mensuel",
+      thMonth: "Mois",
+      thCredits: "Crédits",
+      thFixed: "Charges fixes",
+      thTotal: "Dépenses totales",
+      thSavings: "Épargne",
+      thStatus: "Statut",
+      avatarModalTitle: "Choisir un avatar",
+      closeBtnAria: "Fermer",
+      cancelBtn: "Annuler",
+      badgeEnterIncome: "Veuillez ajouter des revenus.",
+      badgeDeficit: "Déficit – les dépenses dépassent les revenus.",
+      badgeDebtHigh: "Taux d’endettement élevé ({pct} %)",
+      badgeVeryHealthy: "Épargne très saine ({pct} %)",
+      badgeOkSavings: "OK, taux d’épargne {pct} %",
+      languageLabel: "Langue",
+      noAvatarShort: "Aucun",
+      avatarNone: "Pas d’avatar",
+      avatarNoneCircle: "Ø",
+      avatarNoneLabel: "Aucun",
+      errPasswordMin: "Veuillez définir un mot de passe d’au moins 4 caractères.",
+      errPasswordMismatch: "Les deux mots de passe ne correspondent pas.",
+      errSelectProfileFirst: "Veuillez d’abord sélectionner un profil.",
+      errBrowserCrypto: "Votre navigateur ne prend pas en charge un hachage sécurisé. Le mot de passe sera stocké simplement.",
+      promptNewPassword: "Nouveau mot de passe du profil (min. 4 caractères) :",
+      errPasswordTooShort: "Le mot de passe est trop court.",
+      promptConfirmPassword: "Veuillez ressaisir le mot de passe pour confirmer :",
+      okPasswordUpdated: "Mot de passe défini/mis à jour.",
+      confirmDeleteProfile: "Supprimer le profil \"{name}\" et toutes ses données ?",
+      errCreateProfileFirst: "Veuillez d’abord créer un profil.",
+      errCreateAndSelectProfileFirst: "Veuillez d’abord créer et sélectionner un profil.",
+      errBaseCurrencyNotRemovable: "La devise de base ne peut pas être supprimée.",
+      errOnceIncomeNeedsDate: "Veuillez indiquer une date pour le revenu ponctuel.",
+      errOnceExpenseNeedsDate: "Veuillez indiquer une date pour la dépense ponctuelle.",
+      emptyProfiles: "Aucun profil. Créez-en un à gauche.",
+      noProfileSelected: "Aucun profil sélectionné",
+      noProfileMeta:
+        "Sélectionnez un profil à gauche. Pour les profils protégés, vous devez saisir le mot de passe.",
+      cumulativeSavedPrefix: "Économisé jusqu’ici : ",
+      emptyIncomes: "Aucun revenu pour l’instant.",
+      emptyExpenses:
+        "Aucune dépense pour l’instant. Ajoutez loyer, téléphone, courses, etc.",
+      emptyCredits: "Aucun crédit pour l’instant.",
+      dash: "–",
+
+      profileLockWithPw: "avec mot de passe",
+      profileLockWithoutPw: "sans mot de passe",
+      headerLockUnlocked: "protégé par mot de passe (déverrouillé)",
+      headerLockNone: "sans mot de passe",
+      headerMeta: "Devise de base : {base} • Affichage : {display} • {lock}{build}",
+      buildSuffix: " • build {id}",
+
+      currencyAlt: "Devise",
+      currencyBaseSuffix: " (base)",
+      currencyMetaBaseUnit: "1 devise de base",
+      currencyMetaRate: "1 {code} ≈ {rate} {base}",
+      currencyAmountBase: "Base",
+      currencyAmountAutoRate: "Taux auto",
+      remove: "Retirer",
+
+      incomeDefaultLabel: "Revenu",
+      expenseDefaultLabel: "Dépense",
+      creditDefaultLabel: "Crédit",
+
+      freqMonthlyShort: "mensuel",
+      freqYearlyShort: "annuel",
+      freqOnceShort: "ponctuel",
+      perMonthDisplaySuffix: "/mois (affichage actuel)",
+
+      itemTitleIncome: "Revenu : {label}\nMontant : {amount}\nFréquence : {freq}\nDébut : {start}\nFin : {end}",
+      itemTitleExpense:
+        "Dépense : {label}\nMontant : {amount}\nCatégorie : {category}\nFréquence : {freq}\nDébut : {start}\nFin : {end}",
+      itemTitleCredit:
+        "Crédit : {name}\nBanque : {lender}\nMensualité : {payment}\nMensualités (total) : {installments}\nTaux annuel : {interest} %\nDébut : {start}\nFin : {end}\nVolume restant : {remaining}",
+
+      creditUnknownLender: "banque inconnue",
+      creditMeta:
+        "{lender} • Début {start} • Restant : {remainingInstallments} mensualités jusqu’à {end}",
+      creditPerMonth: "{amount} / mois",
+      creditRemainingVolume: "Volume restant : {amount}",
+      creditTotalInterest: "Intérêts totaux : {amount}",
+
+      tableStatusDeficit: "Déficit",
+      tableStatusPlus: "Plus",
+      tableTitleCumulative: "Épargne cumulée jusqu’à {month} : {amount}",
+
+      chartLabelCredits: "Crédits",
+      chartLabelFixedCosts: "Charges fixes",
+      chartLabelSavings: "Épargne",
+      chartLineSavingsLabel: "Épargne",
+      chartBarCreditRemainingLabel: "Volume restant (affichage)",
+      chartWarnNotLoaded: "Chart.js non chargé."
+    },
+    de: {
+      brandSubtitle: "Dein persönliches Finanz-Cockpit",
+      newProfileTitle: "Neues Profil",
+      profileNameLabel: "Profilname",
+      profileNamePlaceholder: "Name",
+      baseCurrencyLabel: "Basiswährung",
+      profileAvatarLabel: "Profil-Avatar",
+      profilePasswordLabel: "Profil-Passwort",
+      profilePasswordPlaceholder: "Mind. 4 Zeichen",
+      profilePasswordConfirmLabel: "Passwort wiederholen",
+      profilePasswordConfirmPlaceholder: "Noch einmal eingeben",
+      createProfileBtn: "Profil anlegen",
+      profilesTitle: "Profile",
+      sidebarFooterLine1: "Alle Daten werden lokal im Browser gespeichert.",
+      sidebarFooterLine2: "Exportierte Profile können verschlüsselt werden.",
+      displayCurrencyLabel: "Anzeigen in",
+      themeToggleAria: "Dark/Light umschalten",
+      themeToggleAlt: "Theme umschalten",
+      changeAvatarBtn: "Avatar ändern",
+      profilePasswordBtn: "Profil-Passwort",
+      importBtn: "Importieren",
+      exportBtn: "Exportieren",
+      deleteProfileBtn: "Profil löschen",
+      summaryIncomeTitle: "Einnahmen / Monat (Anzeige)",
+      summaryIncomeHint: "Alle Einnahmen, umgerechnet in die Anzeige-Währung.",
+      summaryExpensesTitle: "Fixkosten / Monat",
+      summaryExpensesHint: "Miete, Handy, Essen …",
+      summaryCreditsTitle: "Kreditraten / Monat",
+      summaryCreditsHint: "Summe aller aktiven Kredite",
+      summarySavingsTitle: "Sparpotenzial",
+      currenciesTitle: "Währungen",
+      refreshRatesTitle: "Wechselkurse aktualisieren",
+      currencyCodeLabel: "Code",
+      currencyRateLabel: "Kurs",
+      addCurrencyBtn: "Währung hinzufügen",
+      ratesHint: "Wechselkurse werden automatisch per Online-API (mit Offline-Backup) geladen.",
+      incomeTitle: "Einnahmen",
+      incomeDescLabel: "Beschreibung",
+      incomeDescPlaceholder: "z.B. Gehalt",
+      amountLabel: "Betrag",
+      currencyLabel: "Währung",
+      frequencyLabel: "Rhythmus",
+      freqMonthly: "monatlich",
+      freqYearly: "jährlich",
+      freqOnce: "einmalig",
+      startDateLabel: "Startdatum",
+      endDateLabel: "Enddatum",
+      addIncomeBtn: "Einnahme hinzufügen",
+      expensesTitle: "Ausgaben",
+      categoryLabel: "Kategorie",
+      catRent: "Miete (Wohnen)",
+      catMobile: "Mobilfunk",
+      catFood: "Essen / Lebensmittel",
+      catTransport: "Transport",
+      catInsurance: "Versicherung",
+      catOther: "Sonstiges",
+      expenseDescPlaceholder: "Optional (z.B. Netflix)",
+      addExpenseBtn: "Ausgabe hinzufügen",
+      creditsTitle: "Kredite",
+      creditNameLabel: "Name",
+      creditNamePlaceholder: "z.B. Autokredit",
+      creditLenderLabel: "Bank / Anbieter",
+      creditLenderPlaceholder: "z.B. Sparkasse",
+      startLabel: "Start",
+      creditRateLabel: "Rate / Monat",
+      creditInstallmentsLabel: "Anzahl Raten",
+      creditInterestLabel: "Zinssatz p.a. (%)",
+      creditInterestPlaceholder: "z.B. 4.5",
+      creditCurrencyLabel: "Kredit-Währung",
+      addCreditBtn: "Kredit hinzufügen",
+      chartBudgetTitle: "Monatsbudget (Anzeige-Währung)",
+      chartForecastTitle: "Sparprognose (12 Monate)",
+      chartCreditsTitle: "Kreditvolumen (Rest, Anzeige-Währung)",
+      monthlyOverviewTitle: "Monatsübersicht",
+      thMonth: "Monat",
+      thCredits: "Kredite",
+      thFixed: "Fixkosten",
+      thTotal: "Gesamtausgaben",
+      thSavings: "Ersparnis",
+      thStatus: "Status",
+      avatarModalTitle: "Avatar auswählen",
+      closeBtnAria: "Schließen",
+      cancelBtn: "Abbrechen",
+      badgeEnterIncome: "Bitte Einnahmen eintragen.",
+      badgeDeficit: "Defizit – Ausgaben sind höher als Einnahmen.",
+      badgeDebtHigh: "Schuldenquote hoch ({pct} %)",
+      badgeVeryHealthy: "Sehr gesundes Sparlevel ({pct} %)",
+      badgeOkSavings: "OK, Sparquote {pct} %",
+      languageLabel: "Sprache",
+      noAvatarShort: "Kein",
+      avatarNone: "Kein Avatar",
+      avatarNoneCircle: "Ø",
+      avatarNoneLabel: "Kein",
+      errPasswordMin: "Bitte ein Passwort mit mindestens 4 Zeichen setzen.",
+      errPasswordMismatch: "Die beiden Passwörter stimmen nicht überein.",
+      errSelectProfileFirst: "Bitte zuerst ein Profil auswählen.",
+      errBrowserCrypto: "Dein Browser unterstützt keine sichere Passwortverschlüsselung. Es wird nur einfach gespeichert.",
+      promptNewPassword: "Neues Profil-Passwort eingeben (mind. 4 Zeichen):",
+      errPasswordTooShort: "Das Passwort ist zu kurz.",
+      promptConfirmPassword: "Bitte das Passwort zur Bestätigung erneut eingeben:",
+      okPasswordUpdated: "Passwort wurde gesetzt/aktualisiert.",
+      confirmDeleteProfile: "Profil \"{name}\" und alle Daten wirklich löschen?",
+      errCreateProfileFirst: "Bitte zuerst ein Profil anlegen.",
+      errCreateAndSelectProfileFirst: "Bitte zuerst ein Profil anlegen und auswählen.",
+      errBaseCurrencyNotRemovable: "Die Basiswährung kann nicht entfernt werden.",
+      errOnceIncomeNeedsDate: "Bitte ein Datum für die einmalige Einnahme angeben.",
+      errOnceExpenseNeedsDate: "Bitte ein Datum für die einmalige Ausgabe angeben.",
+      emptyProfiles: "Noch keine Profile. Lege links eins an.",
+      noProfileSelected: "Kein Profil ausgewählt",
+      noProfileMeta:
+        "Wähle ein Profil links aus. Bei passwortgeschützten Profilen musst du das Passwort eingeben.",
+      cumulativeSavedPrefix: "Bis jetzt gespart: ",
+      emptyIncomes: "Noch keine Einnahmen erfasst.",
+      emptyExpenses: "Noch keine Ausgaben erfasst. Trage Miete, Handy, Essen usw. ein.",
+      emptyCredits: "Noch keine Kredite erfasst.",
+      dash: "–",
+
+      profileLockWithPw: "mit Passwort",
+      profileLockWithoutPw: "ohne Passwort",
+      headerLockUnlocked: "passwortgeschützt (entsperrt)",
+      headerLockNone: "ohne Passwort",
+      headerMeta: "Basiswährung: {base} • Anzeige: {display} • {lock}{build}",
+      buildSuffix: " • build {id}",
+
+      currencyAlt: "Währung",
+      currencyBaseSuffix: " (Basis)",
+      currencyMetaBaseUnit: "1 Basiswährung",
+      currencyMetaRate: "1 {code} ≈ {rate} {base}",
+      currencyAmountBase: "Basis",
+      currencyAmountAutoRate: "Auto-Kurs",
+      remove: "Entfernen",
+
+      incomeDefaultLabel: "Einnahme",
+      expenseDefaultLabel: "Ausgabe",
+      creditDefaultLabel: "Kredit",
+
+      freqMonthlyShort: "monatlich",
+      freqYearlyShort: "jährlich",
+      freqOnceShort: "einmalig",
+      perMonthDisplaySuffix: "/Monat (akt. Anzeige)",
+
+      itemTitleIncome: "Einnahme: {label}\nBetrag: {amount}\nRhythmus: {freq}\nStart: {start}\nEnde: {end}",
+      itemTitleExpense:
+        "Ausgabe: {label}\nBetrag: {amount}\nKategorie: {category}\nRhythmus: {freq}\nStart: {start}\nEnde: {end}",
+      itemTitleCredit:
+        "Kredit: {name}\nBank: {lender}\nRate: {payment}\nRaten gesamt: {installments}\nZins p.a.: {interest} %\nStart: {start}\nEnde: {end}\nRestvolumen: {remaining}",
+
+      creditUnknownLender: "unbekannte Bank",
+      creditMeta:
+        "{lender} • Start {start} • Rest: {remainingInstallments} Raten bis {end}",
+      creditPerMonth: "{amount} / Monat",
+      creditRemainingVolume: "Restvolumen: {amount}",
+      creditTotalInterest: "Zinskosten gesamt: {amount}",
+
+      tableStatusDeficit: "Defizit",
+      tableStatusPlus: "Plus",
+      tableTitleCumulative: "Kumulative Ersparnis bis inkl. {month}: {amount}",
+
+      chartLabelCredits: "Kredite",
+      chartLabelFixedCosts: "Fixkosten",
+      chartLabelSavings: "Ersparnis",
+      chartLineSavingsLabel: "Ersparnis",
+      chartBarCreditRemainingLabel: "Restvolumen (Anzeige)",
+      chartWarnNotLoaded: "Chart.js nicht geladen."
+    }
+  };
+
+  function getLocale() {
+    const lang = getLanguage();
+    return lang === "de" ? "de-DE" : lang === "fr" ? "fr-FR" : "en-US";
+  }
+
+  function getLanguage() {
+    try {
+      const stored = localStorage.getItem(LANG_KEY);
+      if (stored === "en" || stored === "fr" || stored === "de") return stored;
+    } catch (e) {}
+    return "en";
+  }
+
+  function setLanguage(lang) {
+    const normalized = lang === "fr" || lang === "de" ? lang : "en";
+    try {
+      localStorage.setItem(LANG_KEY, normalized);
+    } catch (e) {}
+    document.documentElement.lang = normalized;
+    applyI18n();
+    render();
+  }
+
+  function t(key, vars) {
+    const lang = getLanguage();
+    const dict = I18N[lang] || I18N.en;
+    let str = dict[key] ?? I18N.en[key] ?? key;
+    if (vars && typeof vars === "object") {
+      Object.keys(vars).forEach(k => {
+        str = str.replaceAll(`{${k}}`, String(vars[k]));
+      });
+    }
+    return str;
+  }
+
+  function applyI18n() {
+    const lang = getLanguage();
+    const languageSelect = document.getElementById("languageSelect");
+    if (languageSelect && languageSelect.value !== lang) {
+      languageSelect.value = lang;
+    }
+
+    document.documentElement.lang = lang;
+
+    const labelSpan = languageSelect?.previousElementSibling;
+    if (labelSpan) labelSpan.textContent = t("languageLabel");
+
+    document.querySelectorAll("[data-i18n]").forEach(el => {
+      const key = el.getAttribute("data-i18n");
+      if (!key) return;
+      el.textContent = t(key);
+    });
+
+    document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+      const key = el.getAttribute("data-i18n-placeholder");
+      if (!key) return;
+      el.setAttribute("placeholder", t(key));
+    });
+
+    document.querySelectorAll("[data-i18n-title]").forEach(el => {
+      const key = el.getAttribute("data-i18n-title");
+      if (!key) return;
+      el.setAttribute("title", t(key));
+    });
+
+    document.querySelectorAll("[data-i18n-aria-label]").forEach(el => {
+      const key = el.getAttribute("data-i18n-aria-label");
+      if (!key) return;
+      el.setAttribute("aria-label", t(key));
+    });
+
+    document.querySelectorAll("[data-i18n-alt]").forEach(el => {
+      const key = el.getAttribute("data-i18n-alt");
+      if (!key) return;
+      el.setAttribute("alt", t(key));
+    });
+  }
 
   const OFFLINE_EUR_RATES = {
     EUR: 1,
@@ -13,12 +598,12 @@
   };
 
   const EXPENSE_CATEGORY_META = {
-    rent: { label: "Miete", icon: "icon-expense-rent.svg" },
-    mobile: { label: "Mobilfunk", icon: "icon-expense-mobile.svg" },
-    food: { label: "Essen / Lebensmittel", icon: "icon-expense-food.svg" },
-    transport: { label: "Transport", icon: "icon-expense-transport.svg" },
-    insurance: { label: "Versicherung", icon: "icon-expense-insurance.svg" },
-    other: { label: "Sonstiges", icon: "icon-expense-other.svg" }
+    rent: { key: "catRent", icon: "icon-expense-rent.svg" },
+    mobile: { key: "catMobile", icon: "icon-expense-mobile.svg" },
+    food: { key: "catFood", icon: "icon-expense-food.svg" },
+    transport: { key: "catTransport", icon: "icon-expense-transport.svg" },
+    insurance: { key: "catInsurance", icon: "icon-expense-insurance.svg" },
+    other: { key: "catOther", icon: "icon-expense-other.svg" }
   };
 
   const AVATAR_OPTIONS = [
@@ -54,6 +639,7 @@
     state.activeProfileId = null;
     bindEvents();
     initCharts();
+    applyI18n();
     render();
   }
 
@@ -83,6 +669,7 @@
     dom.themeToggleIcon = document.getElementById("themeToggleIcon");
     dom.displayCurrencySelect = document.getElementById("displayCurrencySelect");
     dom.setProfilePasswordBtn = document.getElementById("setProfilePasswordBtn");
+    dom.languageSelect = document.getElementById("languageSelect");
 
     dom.summaryIncome = document.getElementById("summaryIncome");
     dom.summaryExpenses = document.getElementById("summaryExpenses");
@@ -154,9 +741,9 @@
       if (!opt.file) {
         const circle = document.createElement("div");
         circle.className = "avatar-picker__circle avatar-picker__circle--none";
-        circle.textContent = "Ø";
+        circle.textContent = t("avatarNoneCircle");
         const label = document.createElement("span");
-        label.textContent = "Kein";
+        label.textContent = t("avatarNoneLabel");
         btn.appendChild(circle);
         btn.appendChild(label);
       } else {
@@ -198,6 +785,12 @@
   }
 
   function bindEvents() {
+    if (dom.languageSelect) {
+      dom.languageSelect.addEventListener("change", () => {
+        setLanguage(dom.languageSelect.value);
+      });
+    }
+
     dom.profileForm.addEventListener("submit", async e => {
       e.preventDefault();
       const name = dom.profileNameInput.value.trim();
@@ -208,11 +801,11 @@
 
       if (!name) return;
       if (!pw || pw.length < 4) {
-        alert("Bitte ein Passwort mit mindestens 4 Zeichen setzen.");
+        alert(t("errPasswordMin"));
         return;
       }
       if (pw !== pw2) {
-        alert("Die beiden Passwörter stimmen nicht überein.");
+        alert(t("errPasswordMismatch"));
         return;
       }
 
@@ -251,7 +844,7 @@
       dom.changeAvatarBtn.addEventListener("click", () => {
         const profile = getActiveProfile();
         if (!profile) {
-          alert("Bitte zuerst ein Profil auswählen.");
+          alert(t("errSelectProfileFirst"));
           return;
         }
         openAvatarModal(profile);
@@ -320,27 +913,27 @@
       dom.setProfilePasswordBtn.addEventListener("click", async () => {
         const profile = getActiveProfile();
         if (!profile) {
-          alert("Bitte zuerst ein Profil auswählen.");
+          alert(t("errSelectProfileFirst"));
           return;
         }
         if (!window.crypto || !window.crypto.subtle) {
-          alert("Dein Browser unterstützt keine sichere Passwortverschlüsselung. Es wird nur einfach gespeichert.");
+          alert(t("errBrowserCrypto"));
         }
-        const newPw = prompt("Neues Profil-Passwort eingeben (mind. 4 Zeichen):");
+        const newPw = prompt(t("promptNewPassword"));
         if (!newPw) return;
         if (newPw.length < 4) {
-          alert("Das Passwort ist zu kurz.");
+          alert(t("errPasswordTooShort"));
           return;
         }
-        const confirmPw = prompt("Bitte das Passwort zur Bestätigung erneut eingeben:");
+        const confirmPw = prompt(t("promptConfirmPassword"));
         if (confirmPw !== newPw) {
-          alert("Passwörter stimmen nicht überein.");
+          alert(t("errPasswordMismatch"));
           return;
         }
         await setProfilePassword(profile, newPw);
         sessionUnlocked.add(profile.id);
         saveState();
-        alert("Passwort wurde gesetzt/aktualisiert.");
+        alert(t("okPasswordUpdated"));
         render();
       });
     }
@@ -354,7 +947,7 @@
     dom.deleteProfileBtn.addEventListener("click", () => {
       const profile = getActiveProfile();
       if (!profile) return;
-      const ok = confirm(`Profil "${profile.name}" und alle Daten wirklich löschen?`);
+      const ok = confirm(t("confirmDeleteProfile", { name: profile.name }));
       if (!ok) return;
       state.profiles = state.profiles.filter(p => p.id !== profile.id);
       state.activeProfileId = state.profiles.length > 0 ? state.profiles[0].id : null;
@@ -389,7 +982,7 @@
       e.preventDefault();
       const profile = getActiveProfile();
       if (!profile) {
-        alert("Bitte zuerst ein Profil anlegen und auswählen.");
+        alert(t("errCreateAndSelectProfileFirst"));
         return;
       }
       let code = dom.currencyCode.value.trim().toUpperCase();
@@ -400,7 +993,9 @@
       saveState();
       render();
       if (window.fetch) {
-        refreshExchangeRates(profile).catch(err => console.error("Wechselkurse aktualisieren fehlgeschlagen:", err));
+        refreshExchangeRates(profile).catch(err =>
+          console.error("Failed to refresh exchange rates:", err)
+        );
       }
     });
 
@@ -411,7 +1006,7 @@
       if (!profile) return;
       const code = btn.dataset.currencyCode;
       if (code === profile.currency.toUpperCase()) {
-        alert("Die Basiswährung kann nicht entfernt werden.");
+        alert(t("errBaseCurrencyNotRemovable"));
         return;
       }
       profile.currencies = profile.currencies.filter(c => c.code !== code);
@@ -423,10 +1018,12 @@
       dom.refreshRatesBtn.addEventListener("click", () => {
         const profile = getActiveProfile();
         if (!profile) {
-          alert("Bitte zuerst ein Profil anlegen.");
+          alert(t("errCreateProfileFirst"));
           return;
         }
-        refreshExchangeRates(profile).catch(err => console.error("Wechselkurse aktualisieren fehlgeschlagen:", err));
+        refreshExchangeRates(profile).catch(err =>
+          console.error("Failed to refresh exchange rates:", err)
+        );
       });
     }
 
@@ -434,10 +1031,10 @@
       e.preventDefault();
       const profile = getActiveProfile();
       if (!profile) {
-        alert("Bitte zuerst ein Profil anlegen.");
+        alert(t("errCreateProfileFirst"));
         return;
       }
-      const label = dom.incomeLabel.value.trim() || "Einnahme";
+      const label = dom.incomeLabel.value.trim() || t("incomeDefaultLabel");
       const amount = parseFloat(dom.incomeAmount.value);
       const frequency = dom.incomeFrequency.value || "monthly";
       const currencyCode = dom.incomeCurrency.value || profile.currency || "EUR";
@@ -446,7 +1043,7 @@
       if (!amount || amount <= 0) return;
 
       if (frequency === "once" && !startDate) {
-        alert("Bitte ein Datum für die einmalige Einnahme angeben.");
+        alert(t("errOnceIncomeNeedsDate"));
         return;
       }
 
@@ -481,7 +1078,7 @@
       e.preventDefault();
       const profile = getActiveProfile();
       if (!profile) {
-        alert("Bitte zuerst ein Profil anlegen.");
+        alert(t("errCreateProfileFirst"));
         return;
       }
       const category = dom.expenseCategory.value || "other";
@@ -494,7 +1091,7 @@
       if (!amount || amount <= 0) return;
 
       if (frequency === "once" && !startDate) {
-        alert("Bitte ein Datum für die einmalige Ausgabe angeben.");
+        alert(t("errOnceExpenseNeedsDate"));
         return;
       }
 
@@ -531,11 +1128,11 @@
       e.preventDefault();
       const profile = getActiveProfile();
       if (!profile) {
-        alert("Bitte zuerst ein Profil anlegen.");
+        alert(t("errCreateProfileFirst"));
         return;
       }
 
-      const name = dom.creditName.value.trim() || "Kredit";
+      const name = dom.creditName.value.trim() || t("creditDefaultLabel");
       const lender = dom.creditLender.value.trim();
       const startDate = dom.creditStartDate.value;
       const monthlyRate = parseFloat(dom.creditMonthlyRate.value);
@@ -633,7 +1230,7 @@
       state.profiles = data.profiles.map(p => normalizeProfile(p, { keepId: true }));
       state.activeProfileId = data.activeProfileId || null;
     } catch (e) {
-      console.error("Fehler beim Laden aus localStorage:", e);
+      console.error("Failed to load from localStorage:", e);
     }
   }
 
@@ -647,7 +1244,7 @@
         })
       );
     } catch (e) {
-      console.error("Fehler beim Speichern in localStorage:", e);
+      console.error("Failed to save to localStorage:", e);
     }
   }
 
@@ -657,7 +1254,7 @@
 
     const profile = {
       id: keepId && raw.id ? raw.id : makeId("p"),
-      name: raw.name || "Profil",
+      name: raw.name || "Profile",
       currency: baseCurrency,
       avatarId: raw.avatarId || null,
       displayCurrencyCode,
@@ -684,7 +1281,7 @@
                 : "monthly";
             return {
               id: inc.id || makeId("inc"),
-              label: inc.label || "Einnahme",
+              label: inc.label || "Income",
               amount: Number(inc.amount) || 0,
               frequency: freq,
               currencyCode: (inc.currencyCode || baseCurrency || "EUR").toUpperCase(),
@@ -711,7 +1308,7 @@
       credits: Array.isArray(raw.credits)
         ? raw.credits.map(cr => ({
             id: cr.id || makeId("cr"),
-            name: cr.name || "Kredit",
+            name: cr.name || "Credit",
             lender: cr.lender || "",
             startDate: cr.startDate || null,
             monthlyRate: Number(cr.monthlyRate) || 0,
@@ -772,7 +1369,7 @@
     if (!state.profiles.length) {
       const li = document.createElement("li");
       li.className = "profile-list__empty";
-      li.textContent = "Noch keine Profile. Lege links eins an.";
+      li.textContent = t("emptyProfiles");
       dom.profileList.appendChild(li);
       return;
     }
@@ -809,8 +1406,8 @@
 
       const sub = document.createElement("span");
       sub.className = "profile-sub";
-      const lockInfo = hasProfilePassword(p) ? "mit Passwort" : "ohne Passwort";
-      sub.textContent = `Basis: ${p.currency} • ${lockInfo}`;
+      const lockInfo = hasProfilePassword(p) ? t("profileLockWithPw") : t("profileLockWithoutPw");
+      sub.textContent = `${t("baseCurrencyLabel")}: ${p.currency} • ${lockInfo}`;
 
       meta.appendChild(name);
       meta.appendChild(sub);
@@ -824,25 +1421,29 @@
 
   function renderHeader(profile) {
     if (!profile) {
-      dom.activeProfileName.textContent = "Kein Profil ausgewählt";
-      dom.activeProfileMeta.textContent =
-        "Wähle ein Profil links aus. Bei passwortgeschützten Profilen musst du das Passwort eingeben.";
+      dom.activeProfileName.textContent = t("noProfileSelected");
+      dom.activeProfileMeta.textContent = t("noProfileMeta");
       dom.exportProfileBtn.disabled = true;
       dom.deleteProfileBtn.disabled = true;
       if (dom.displayCurrencySelect) {
         dom.displayCurrencySelect.innerHTML = "";
       }
       if (dom.summaryCumulative) {
-        dom.summaryCumulative.textContent = "Bis jetzt gespart: –";
+        dom.summaryCumulative.textContent = t("cumulativeSavedPrefix") + t("dash");
       }
     } else {
       dom.activeProfileName.textContent = profile.name;
-      const lockInfo = hasProfilePassword(profile)
-        ? "passwortgeschützt (entsperrt)"
-        : "ohne Passwort";
-      dom.activeProfileMeta.textContent = `Basiswährung: ${
-        profile.currency
-      } • Anzeige: ${getDisplayCurrencyCode(profile)} • ${lockInfo}`;
+      const lockInfo = hasProfilePassword(profile) ? t("headerLockUnlocked") : t("headerLockNone");
+      const buildInfo =
+        typeof APP_BUILD_ID === "string" && APP_BUILD_ID
+          ? t("buildSuffix", { id: APP_BUILD_ID })
+          : "";
+      dom.activeProfileMeta.textContent = t("headerMeta", {
+        base: profile.currency,
+        display: getDisplayCurrencyCode(profile),
+        lock: lockInfo,
+        build: buildInfo
+      });
       dom.exportProfileBtn.disabled = false;
       dom.deleteProfileBtn.disabled = false;
     }
@@ -869,34 +1470,38 @@
 
       const icon = document.createElement("div");
       icon.className = "item__icon";
-      icon.appendChild(createIconImg("photos/icon-currency.svg", "Währung"));
+      icon.appendChild(createIconImg("photos/icon-currency.svg", t("currencyAlt")));
 
       const body = document.createElement("div");
       body.className = "item__body";
 
       const title = document.createElement("div");
       title.className = "item__title";
-      title.textContent = isBase ? `${cur.code} (Basis)` : cur.code;
+      title.textContent = isBase ? `${cur.code}${t("currencyBaseSuffix")}` : cur.code;
 
       const meta = document.createElement("div");
       meta.className = "item__meta";
       meta.textContent =
         cur.rateToBase === 1 && isBase
-          ? "1 Basiswährung"
-          : `1 ${cur.code} ≈ ${cur.rateToBase.toFixed(4)} ${profile.currency}`;
+          ? t("currencyMetaBaseUnit")
+          : t("currencyMetaRate", {
+              code: cur.code,
+              rate: cur.rateToBase.toFixed(4),
+              base: profile.currency
+            });
 
       body.appendChild(title);
       body.appendChild(meta);
 
       const amount = document.createElement("div");
       amount.className = "item__amount";
-      amount.textContent = isBase ? "Basis" : "Auto-Kurs";
+      amount.textContent = isBase ? t("currencyAmountBase") : t("currencyAmountAutoRate");
 
       const remove = document.createElement("button");
       remove.className = "item__remove";
       remove.type = "button";
       remove.dataset.currencyCode = cur.code;
-      remove.textContent = isBase ? "-" : "Entfernen";
+      remove.textContent = isBase ? "-" : t("remove");
       if (isBase) {
         remove.disabled = true;
         remove.style.opacity = "0.4";
@@ -935,55 +1540,56 @@
 
   function renderSummary(profile) {
     if (!profile) {
-      dom.summaryIncome.textContent = "–";
-      dom.summaryExpenses.textContent = "–";
-      dom.summaryCredits.textContent = "–";
-      dom.summarySavings.textContent = "–";
-      dom.summaryHealth.textContent = "–";
+      dom.summaryIncome.textContent = t("dash");
+      dom.summaryExpenses.textContent = t("dash");
+      dom.summaryCredits.textContent = t("dash");
+      dom.summarySavings.textContent = t("dash");
+      dom.summaryHealth.textContent = t("dash");
       dom.summaryHealth.className = "summary-card__badge";
       if (dom.summaryCumulative) {
-        dom.summaryCumulative.textContent = "Bis jetzt gespart: –";
+        dom.summaryCumulative.textContent = t("cumulativeSavedPrefix") + t("dash");
       }
       return;
     }
 
-    const monthlyIncome = calcMonthlyIncome(profile);
-    const monthlyExpenses = calcMonthlyExpenses(profile);
-    const monthlyCredits = calcMonthlyCredit(profile, new Date());
-    const savings = monthlyIncome - monthlyExpenses - monthlyCredits;
+    const now = new Date();
+    const monthlyIncome = calcMonthlyIncome(profile, now);
+    const monthlyExpenses = calcMonthlyExpenses(profile, now);
+    const monthlyCredits = calcMonthlyCredit(profile, now);
+    const sparpotential = calcCurrentSparpotential(profile, now);
 
     dom.summaryIncome.textContent = formatBaseAsDisplay(profile, monthlyIncome);
     dom.summaryExpenses.textContent = formatBaseAsDisplay(profile, monthlyExpenses);
     dom.summaryCredits.textContent = formatBaseAsDisplay(profile, monthlyCredits);
-    dom.summarySavings.textContent = formatBaseAsDisplay(profile, savings);
+    dom.summarySavings.textContent = formatBaseAsDisplay(profile, sparpotential);
 
-    const cumulative = calcCumulativeSavings(profile);
+    const cumulative = calcBisJetztGespart(profile, now);
     if (dom.summaryCumulative) {
       dom.summaryCumulative.textContent =
-        "Bis jetzt gespart: " + formatBaseAsDisplay(profile, cumulative);
+        t("cumulativeSavedPrefix") + formatBaseAsDisplay(profile, cumulative);
     }
 
     let badgeText = "";
     let badgeClass = "summary-card__badge";
 
     if (monthlyIncome <= 0) {
-      badgeText = "Bitte Einnahmen eintragen.";
+      badgeText = t("badgeEnterIncome");
     } else {
       const debtRatio = monthlyIncome > 0 ? (monthlyCredits / monthlyIncome) * 100 : 0;
       const savingsRate =
-        monthlyIncome > 0 ? (Math.max(0, savings) / monthlyIncome) * 100 : 0;
+        monthlyIncome > 0 ? (Math.max(0, sparpotential) / monthlyIncome) * 100 : 0;
 
-      if (savings < 0) {
-        badgeText = "Defizit – Ausgaben sind höher als Einnahmen.";
+      if (sparpotential < 0) {
+        badgeText = t("badgeDeficit");
         badgeClass += " badge--bad";
       } else if (debtRatio > 40) {
-        badgeText = `Schuldenquote hoch (${debtRatio.toFixed(1)} %)`;
+        badgeText = t("badgeDebtHigh", { pct: debtRatio.toFixed(1) });
         badgeClass += " badge--warn";
       } else if (savingsRate >= 20) {
-        badgeText = `Sehr gesundes Sparlevel (${savingsRate.toFixed(1)} %)`;
+        badgeText = t("badgeVeryHealthy", { pct: savingsRate.toFixed(1) });
         badgeClass += " badge--good";
       } else {
-        badgeText = `OK, Sparquote ${savingsRate.toFixed(1)} %`;
+        badgeText = t("badgeOkSavings", { pct: savingsRate.toFixed(1) });
         badgeClass += " badge--warn";
       }
     }
@@ -992,12 +1598,111 @@
     dom.summaryHealth.className = badgeClass;
   }
 
+  function calcRecurringIncome(profile, monthDate) {
+    if (!profile) return 0;
+    const date = monthDate || new Date();
+    if (isNaN(date)) return 0;
+    const monthStart = new Date(date.getFullYear(), date.getMonth(), 1);
+    return profile.incomes.reduce((sum, inc) => {
+      if (inc.frequency === "once") return sum;
+      const amount = Number(inc.amount) || 0;
+      if (amount <= 0) return sum;
+      const start = inc.startDate ? new Date(inc.startDate) : null;
+      const end = inc.endDate ? new Date(inc.endDate) : null;
+      // If dates are invalid, skip this income to avoid false positives
+      if (start && isNaN(start)) return sum;
+      if (end && isNaN(end)) return sum;
+      const payDay = getPaydayDay(inc);
+      const effectiveMonth = payDay > PAYDAY_CUTOFF
+        ? new Date(monthStart.getFullYear(), monthStart.getMonth() - 1, 1)
+        : monthStart;
+      if (start && compareMonth(start, effectiveMonth) > 0) return sum;
+      if (end && compareMonth(end, effectiveMonth) < 0) return sum;
+      const rate = getCurrencyRate(profile, inc.currencyCode);
+      const factor = inc.frequency === "yearly" ? 1 / 12 : 1;
+      return sum + amount * factor * rate;
+    }, 0);
+  }
+
+  function calcOneTimeIncome(profile, monthDate) {
+    if (!profile) return 0;
+    const date = monthDate || new Date();
+    if (isNaN(date)) return 0;
+    const monthStart = new Date(date.getFullYear(), date.getMonth(), 1);
+    return profile.incomes.reduce((sum, inc) => {
+      if (inc.frequency !== "once") return sum;
+      if (!inc.startDate) return sum;
+      const d = new Date(inc.startDate);
+      if (isNaN(d)) return sum;
+      if (
+        d.getFullYear() !== monthStart.getFullYear() ||
+        d.getMonth() !== monthStart.getMonth()
+      ) {
+        return sum;
+      }
+      const rate = getCurrencyRate(profile, inc.currencyCode);
+      return sum + (Number(inc.amount) || 0) * rate;
+    }, 0);
+  }
+
+  function calcSparpotentialForMonth(profile, monthDate) {
+    if (!profile) return 0;
+    const base = monthDate || new Date();
+    if (isNaN(base)) return 0;
+    const m = new Date(base.getFullYear(), base.getMonth(), 1);
+    const incomeThis = calcMonthlyIncome(profile, m);
+    const expensesThis = calcMonthlyExpenses(profile, m);
+    const creditsThis = calcMonthlyCredit(profile, m);
+    return incomeThis - (expensesThis + creditsThis);
+  }
+
+  function calcCumulativeSparpotentialUntil(profile, monthDateInclusive) {
+    if (!profile || !monthDateInclusive) return 0;
+    const earliest = getEarliestFinanceDate(profile);
+    if (!earliest) return 0;
+    const end = new Date(
+      monthDateInclusive.getFullYear(),
+      monthDateInclusive.getMonth(),
+      1
+    );
+    if (isNaN(end)) return 0;
+    let month = new Date(earliest.getFullYear(), earliest.getMonth() + 1, 1);
+    if (compareMonth(month, end) > 0) return 0;
+    let total = 0;
+    while (compareMonth(month, end) <= 0) {
+      total += calcSparpotentialForMonth(profile, month);
+      month = new Date(month.getFullYear(), month.getMonth() + 1, 1);
+    }
+    return total;
+  }
+
+  function calcCurrentSparpotential(profile, today = new Date()) {
+    if (!profile) return 0;
+    const currentMonth = new Date(today.getFullYear(), today.getMonth(), 1);
+    return calcSparpotentialForMonth(profile, currentMonth);
+  }
+
+  function calcBisJetztGespart(profile, today = new Date()) {
+    if (!profile) return 0;
+    const lastMonth = new Date(today.getFullYear(), today.getMonth() - 1, 1);
+    if (isNaN(lastMonth)) return 0;
+    const earliest = getEarliestFinanceDate(profile);
+    if (!earliest) return 0;
+    let m = new Date(earliest.getFullYear(), earliest.getMonth() + 1, 1);
+    let total = 0;
+    while (m <= lastMonth) {
+      total += calcSparpotentialForMonth(profile, m);
+      m = new Date(m.getFullYear(), m.getMonth() + 1, 1);
+    }
+    return total;
+  }
+
   function renderIncomes(profile) {
     dom.incomeList.innerHTML = "";
     if (!profile || !profile.incomes.length) {
       const p = document.createElement("p");
       p.className = "muted small";
-      p.textContent = "Noch keine Einnahmen erfasst.";
+      p.textContent = t("emptyIncomes");
       dom.incomeList.appendChild(p);
       return;
     }
@@ -1008,14 +1713,14 @@
 
       const icon = document.createElement("div");
       icon.className = "item__icon";
-      icon.appendChild(createIconImg("photos/icon-income.svg", "Einnahme"));
+      icon.appendChild(createIconImg("photos/icon-income.svg", t("incomeDefaultLabel")));
 
       const body = document.createElement("div");
       body.className = "item__body";
 
       const title = document.createElement("div");
       title.className = "item__title";
-      title.textContent = inc.label || "Einnahme";
+      title.textContent = inc.label || t("incomeDefaultLabel");
 
       const meta = document.createElement("div");
       meta.className = "item__meta";
@@ -1026,14 +1731,14 @@
         (inc.frequency === "yearly" ? 1 / 12 : 1);
       const freqLabel =
         inc.frequency === "yearly"
-          ? "jährlich"
+          ? t("freqYearlyShort")
           : inc.frequency === "once"
-          ? "einmalig"
-          : "monatlich";
+          ? t("freqOnceShort")
+          : t("freqMonthlyShort");
       meta.textContent = `${freqLabel} • ${inc.currencyCode} • ≈ ${formatBaseAsDisplay(
         profile,
         basePerMonth
-      )}/Monat (akt. Anzeige)`;
+      )}${t("perMonthDisplaySuffix")}`;
 
       body.appendChild(title);
       body.appendChild(meta);
@@ -1046,16 +1751,17 @@
       remove.className = "item__remove";
       remove.type = "button";
       remove.dataset.incomeId = inc.id;
-      remove.textContent = "Entfernen";
+      remove.textContent = t("remove");
 
       const startStr = formatDateShort(inc.startDate);
       const endStr = formatDateShort(inc.endDate);
-      item.title =
-        `Einnahme: ${inc.label}\n` +
-        `Betrag: ${formatCurrency(inc.amount, inc.currencyCode)}\n` +
-        `Rhythmus: ${freqLabel}\n` +
-        `Start: ${startStr}\n` +
-        `Ende: ${endStr}`;
+      item.title = t("itemTitleIncome", {
+        label: inc.label || t("incomeDefaultLabel"),
+        amount: formatCurrency(inc.amount, inc.currencyCode),
+        freq: freqLabel,
+        start: startStr,
+        end: endStr
+      });
 
       item.appendChild(icon);
       item.appendChild(body);
@@ -1070,13 +1776,14 @@
     if (!profile || !profile.expenses.length) {
       const p = document.createElement("p");
       p.className = "muted small";
-      p.textContent = "Noch keine Ausgaben erfasst. Trage Miete, Handy, Essen usw. ein.";
+      p.textContent = t("emptyExpenses");
       dom.expenseList.appendChild(p);
       return;
     }
 
     profile.expenses.forEach(exp => {
       const metaCat = EXPENSE_CATEGORY_META[exp.category] || EXPENSE_CATEGORY_META.other;
+      const categoryLabel = t(metaCat.key);
 
       const item = document.createElement("div");
       item.className = "item";
@@ -1084,7 +1791,7 @@
       const icon = document.createElement("div");
       icon.className = "item__icon";
       icon.appendChild(
-        createIconImg(`photos/${metaCat.icon}`, metaCat.label)
+        createIconImg(`photos/${metaCat.icon}`, categoryLabel)
       );
 
       const body = document.createElement("div");
@@ -1092,17 +1799,17 @@
 
       const title = document.createElement("div");
       title.className = "item__title";
-      title.textContent = exp.label || metaCat.label;
+      title.textContent = exp.label || categoryLabel;
 
       const meta = document.createElement("div");
       meta.className = "item__meta";
       const rate = getCurrencyRate(profile, exp.currencyCode);
       const basePerMonth = (Number(exp.amount) || 0) * rate;
-      const freqLabel = exp.frequency === "once" ? "einmalig" : "monatlich";
+      const freqLabel = exp.frequency === "once" ? t("freqOnceShort") : t("freqMonthlyShort");
 
-      meta.textContent = `${metaCat.label} • ${freqLabel} • ${
+      meta.textContent = `${categoryLabel} • ${freqLabel} • ${
         exp.currencyCode
-      } • ≈ ${formatBaseAsDisplay(profile, basePerMonth)}/Monat (akt. Anzeige)`;
+      } • ≈ ${formatBaseAsDisplay(profile, basePerMonth)}${t("perMonthDisplaySuffix")}`;
 
       body.appendChild(title);
       body.appendChild(meta);
@@ -1115,17 +1822,18 @@
       remove.className = "item__remove";
       remove.type = "button";
       remove.dataset.expenseId = exp.id;
-      remove.textContent = "Entfernen";
+      remove.textContent = t("remove");
 
       const startStr = formatDateShort(exp.startDate);
       const endStr = formatDateShort(exp.endDate);
-      item.title =
-        `Ausgabe: ${exp.label || metaCat.label}\n` +
-        `Betrag: ${formatCurrency(exp.amount, exp.currencyCode)}\n` +
-        `Kategorie: ${metaCat.label}\n` +
-        `Rhythmus: ${freqLabel}\n` +
-        `Start: ${startStr}\n` +
-        `Ende: ${endStr}`;
+      item.title = t("itemTitleExpense", {
+        label: exp.label || categoryLabel,
+        amount: formatCurrency(exp.amount, exp.currencyCode),
+        category: categoryLabel,
+        freq: freqLabel,
+        start: startStr,
+        end: endStr
+      });
 
       item.appendChild(icon);
       item.appendChild(body);
@@ -1140,7 +1848,7 @@
     if (!profile || !profile.credits.length) {
       const p = document.createElement("p");
       p.className = "muted small";
-      p.textContent = "Noch keine Kredite erfasst.";
+      p.textContent = t("emptyCredits");
       dom.creditList.appendChild(p);
       return;
     }
@@ -1155,23 +1863,24 @@
 
       const icon = document.createElement("div");
       icon.className = "item__icon";
-      icon.appendChild(createIconImg("photos/icon-credit.svg", "Kredit"));
+      icon.appendChild(createIconImg("photos/icon-credit.svg", t("creditDefaultLabel")));
 
       const body = document.createElement("div");
       body.className = "item__body";
 
       const title = document.createElement("div");
       title.className = "item__title";
-      title.textContent = cr.name || "Kredit";
+      title.textContent = cr.name || t("creditDefaultLabel");
 
       const meta = document.createElement("div");
       meta.className = "item__meta";
-      const lender = cr.lender || "unbekannte Bank";
-      meta.textContent = `${lender} • Start ${
-        formatMonthYear(cr.startDate) || "–"
-      } • Rest: ${stats.remainingInstallments} Raten bis ${formatMonthYear(
-        stats.endDate
-      )}`;
+      const lender = cr.lender || t("creditUnknownLender");
+      meta.textContent = t("creditMeta", {
+        lender,
+        start: formatMonthYear(cr.startDate) || t("dash"),
+        remainingInstallments: stats.remainingInstallments,
+        end: formatMonthYear(stats.endDate)
+      });
 
       body.appendChild(title);
       body.appendChild(meta);
@@ -1180,36 +1889,35 @@
       amount.className = "item__amount";
       const totalInterestStr =
         stats.totalInterest > 0
-          ? `<br><small>Zinskosten gesamt: ${formatCurrency(
-              stats.totalInterest,
-              cr.currencyCode
-            )}</small>`
+          ? `<br><small>${t("creditTotalInterest", {
+              amount: formatCurrency(stats.totalInterest, cr.currencyCode)
+            })}</small>`
           : "";
       amount.innerHTML = `
-        <div>${formatCurrency(cr.monthlyRate, cr.currencyCode)} / Monat</div>
-        <small>Restvolumen: ${formatCurrency(
-          stats.remainingVolume,
-          cr.currencyCode
-        )}${totalInterestStr}</small>
+        <div>${t("creditPerMonth", { amount: formatCurrency(cr.monthlyRate, cr.currencyCode) })}</div>
+        <small>${t("creditRemainingVolume", {
+          amount: formatCurrency(stats.remainingVolume, cr.currencyCode)
+        })}${totalInterestStr}</small>
       `;
 
       const remove = document.createElement("button");
       remove.className = "item__remove";
       remove.type = "button";
       remove.dataset.creditId = cr.id;
-      remove.textContent = "Entfernen";
+      remove.textContent = t("remove");
 
       const startStr = formatDateShort(cr.startDate);
       const endStr = formatDateShort(stats.endDate);
-      item.title =
-        `Kredit: ${cr.name}\n` +
-        `Bank: ${lender}\n` +
-        `Rate: ${formatCurrency(cr.monthlyRate, cr.currencyCode)}\n` +
-        `Raten gesamt: ${cr.totalInstallments}\n` +
-        `Zins p.a.: ${(cr.interestRate || 0).toFixed(2)} %\n` +
-        `Start: ${startStr}\n` +
-        `Ende: ${endStr}\n` +
-        `Restvolumen: ${formatCurrency(stats.remainingVolume, cr.currencyCode)}`;
+      item.title = t("itemTitleCredit", {
+        name: cr.name || t("creditDefaultLabel"),
+        lender,
+        payment: formatCurrency(cr.monthlyRate, cr.currencyCode),
+        installments: cr.totalInstallments,
+        interest: (cr.interestRate || 0).toFixed(2),
+        start: startStr,
+        end: endStr,
+        remaining: formatCurrency(stats.remainingVolume, cr.currencyCode)
+      });
 
       item.appendChild(icon);
       item.appendChild(body);
@@ -1261,7 +1969,7 @@
       tdSavings.textContent = formatBaseAsDisplay(profile, savings);
 
       const tdStatus = document.createElement("td");
-      tdStatus.textContent = savings < 0 ? "Defizit" : "Plus";
+      tdStatus.textContent = savings < 0 ? t("tableStatusDeficit") : t("tableStatusPlus");
 
       tr.appendChild(tdMonth);
       tr.appendChild(tdCredit);
@@ -1270,9 +1978,10 @@
       tr.appendChild(tdSavings);
       tr.appendChild(tdStatus);
 
-      tr.title =
-        `Kumulative Ersparnis bis inkl. ${m.fullLabel}: ` +
-        formatBaseAsDisplay(profile, cumulative);
+      tr.title = t("tableTitleCumulative", {
+        month: m.fullLabel,
+        amount: formatBaseAsDisplay(profile, cumulative)
+      });
 
       dom.monthlyTableBody.appendChild(tr);
     });
@@ -1318,7 +2027,7 @@
     const minInterval = 6 * 60 * 60 * 1000;
     if (now - last < minInterval) return;
     refreshExchangeRates(profile).catch(err =>
-      console.error("Wechselkurse aktualisieren fehlgeschlagen:", err)
+      console.error("Failed to refresh exchange rates:", err)
     );
   }
 
@@ -1357,33 +2066,70 @@
       saveState();
       render();
     } catch (e) {
-      console.error("Fehler beim Laden der Wechselkurse:", e);
+      console.error("Failed to load exchange rates:", e);
     }
   }
 
   function isOnceInMonth(startDateLike, monthDate) {
     if (!startDateLike) return false;
-    const d = new Date(startDateLike);
-    if (isNaN(d)) return false;
+    const d = parseDateLike(startDateLike);
+    if (!d) return false;
     return (
       d.getFullYear() === monthDate.getFullYear() &&
       d.getMonth() === monthDate.getMonth()
     );
   }
 
+  function parseDateLike(value) {
+    if (!value) return null;
+    if (value instanceof Date) return isNaN(value) ? null : value;
+    if (typeof value !== "string") return null;
+    const trimmed = value.trim();
+    if (!trimmed) return null;
+
+    // ISO (input[type=date]) -> YYYY-MM-DD
+    const iso = new Date(trimmed);
+    if (!isNaN(iso)) return iso;
+
+    // German format -> DD.MM.YYYY
+    const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(trimmed);
+    if (m) {
+      const day = Number(m[1]);
+      const month = Number(m[2]);
+      const year = Number(m[3]);
+      const d = new Date(year, month - 1, day);
+      return isNaN(d) ? null : d;
+    }
+
+    return null;
+  }
+
   function isInMonthRange(startLike, endLike, monthDate) {
-    let start = startLike ? new Date(startLike) : null;
-    let end = endLike ? new Date(endLike) : null;
-    if (start && isNaN(start)) start = null;
-    if (end && isNaN(end)) end = null;
+    const start = startLike ? parseDateLike(startLike) : null;
+    const end = endLike ? parseDateLike(endLike) : null;
+    // If a date was provided but can't be parsed, treat it as inactive.
+    if (startLike && !start) return false;
+    if (endLike && !end) return false;
     if (start && compareMonth(start, monthDate) > 0) return false;
     if (end && compareMonth(end, monthDate) < 0) return false;
     return true;
   }
 
+  const PAYDAY_CUTOFF = 21;
+
+  function getPaydayDay(inc) {
+    if (!inc || !inc.startDate) return 1;
+    const d = parseDateLike(inc.startDate);
+    if (!d) return 1;
+    const day = d.getDate();
+    return Math.min(Math.max(day, 1), 31);
+  }
+
   function calcMonthlyIncome(profile, monthDate) {
     if (!profile) return 0;
     const date = monthDate || new Date();
+    if (isNaN(date)) return 0;
+    const monthStart = new Date(date.getFullYear(), date.getMonth(), 1);
     return profile.incomes.reduce((sum, inc) => {
       const amount = Number(inc.amount) || 0;
       if (amount <= 0) return sum;
@@ -1400,7 +2146,14 @@
         return sum + amount * rate;
       }
 
-      if (!isInMonthRange(inc.startDate, inc.endDate, date)) return sum;
+      const payDay = getPaydayDay(inc);
+      const effectiveMonth = payDay > PAYDAY_CUTOFF
+        ? new Date(monthStart.getFullYear(), monthStart.getMonth() - 1, 1)
+        : monthStart;
+      const active = isInMonthRange(inc.startDate, inc.endDate, effectiveMonth);
+      if (!active) {
+        return sum;
+      }
       const factor = freq === "yearly" ? 1 / 12 : 1;
       return sum + amount * factor * rate;
     }, 0);
@@ -1557,8 +2310,8 @@
     const now = new Date();
     for (let i = 0; i < count; i++) {
       const d = new Date(now.getFullYear(), now.getMonth() + i, 1);
-      const label = d.toLocaleDateString("de-DE", { month: "short" });
-      const fullLabel = d.toLocaleDateString("de-DE", {
+      const label = d.toLocaleDateString(getLocale(), { month: "short" });
+      const fullLabel = d.toLocaleDateString(getLocale(), {
         month: "short",
         year: "2-digit"
       });
@@ -1583,14 +2336,14 @@
 
   function initCharts() {
     if (!window.Chart) {
-      console.warn("Chart.js nicht geladen.");
+      console.warn(t("chartWarnNotLoaded"));
       return;
     }
 
     charts.budgetPie = new Chart(dom.budgetPieCanvas, {
       type: "doughnut",
       data: {
-        labels: ["Kredite", "Fixkosten", "Ersparnis"],
+        labels: [t("chartLabelCredits"), t("chartLabelFixedCosts"), t("chartLabelSavings")],
         datasets: [
           {
             data: [0, 0, 0],
@@ -1621,7 +2374,7 @@
         labels: [],
         datasets: [
           {
-            label: "Ersparnis",
+            label: t("chartLineSavingsLabel"),
             data: [],
             borderWidth: 2,
             borderColor: "#4ade80",
@@ -1667,7 +2420,7 @@
         labels: [],
         datasets: [
           {
-            label: "Restvolumen (Anzeige)",
+            label: t("chartBarCreditRemainingLabel"),
             data: [],
             borderRadius: 12,
             backgroundColor: "#38bdf8"
@@ -1748,7 +2501,7 @@
       const stats = getCreditStats(cr, now);
       const rateToBase = getCurrencyRate(profile, cr.currencyCode);
       const baseRemaining = stats.remainingVolume * rateToBase;
-      creditLabels.push(cr.name || "Kredit");
+      creditLabels.push(cr.name || t("creditDefaultLabel"));
       creditData.push(round2(baseRemaining / displayRate));
     });
 
@@ -1793,12 +2546,12 @@
   async function promptUnlockProfile(profile) {
     if (!hasProfilePassword(profile)) return true;
     const pw = prompt(
-      `Profil "${profile.name}" ist passwortgeschützt.\nBitte das Profil-Passwort eingeben:`
+      `This profile is password-protected.\nPlease enter the password for "${profile.name}":`
     );
     if (pw === null) return false;
     const ok = await verifyProfilePassword(profile, pw);
     if (!ok) {
-      alert("Passwort ist falsch.");
+      alert("Password is incorrect.");
       return false;
     }
     return true;
@@ -1886,8 +2639,8 @@
         downloadJson(exportData, `kredit-profile-${safeName}.json`);
       }
     } catch (e) {
-      console.error("Fehler beim Export:", e);
-      alert("Export fehlgeschlagen: " + e.message);
+      console.error("Export failed:", e);
+      alert("Export failed: " + e.message);
     }
   }
 
@@ -1909,10 +2662,10 @@
         }
         saveState();
         render();
-        alert(`Profil "${profile.name}" wurde importiert.`);
+        alert(`Profile "${profile.name}" was imported.`);
       } catch (e) {
-        console.error("Fehler beim Import:", e);
-        alert("Import fehlgeschlagen: " + e.message);
+        console.error("Import failed:", e);
+        alert("Import failed: " + e.message);
       } finally {
         dom.importProfileInput.value = "";
       }
@@ -1924,20 +2677,20 @@
     if (json && json.type === "encrypted-profile" && json.ciphertext) {
       if (!window.crypto || !window.crypto.subtle) {
         throw new Error(
-          "Verschlüsseltes Profil, aber dein Browser unterstützt keine Web-Krypto-API."
+          "Encrypted profile, but your browser does not support the Web Crypto API."
         );
       }
       const pw = prompt(
-        `Dieses Profil ist passwortgeschützt.\nBitte das Passwort für "${json.profileName ||
-          "Profil"}" eingeben:`
+        `This profile is password-protected.\nPlease enter the password for "${json.profileName ||
+          "Profile"}":`
       );
       if (!pw) {
-        throw new Error("Import abgebrochen – kein Passwort eingegeben.");
+        throw new Error("Import canceled — no password entered.");
       }
 
       const { hashBase64 } = await derivePasswordHash(pw, json.passwordSalt);
       if (hashBase64 !== json.passwordHash) {
-        throw new Error("Passwort ist falsch.");
+        throw new Error("Password is incorrect.");
       }
 
       const ivBytes = base64ToBytes(json.iv);
@@ -1972,14 +2725,14 @@
     if (json && json.ciphertext && json.salt && json.iv) {
       if (!window.crypto || !window.crypto.subtle) {
         throw new Error(
-          "Verschlüsseltes Profil aus älterer Version; kryptografische Funktionen nicht verfügbar."
+          "Encrypted profile from an older version; cryptographic functions not available."
         );
       }
       const pw = prompt(
-        "Dieses Profil stammt aus einer älteren Version und ist verschlüsselt.\nBitte das dazugehörige Passwort eingeben:"
+        "This profile is from an older version and is encrypted.\nPlease enter the password:"
       );
       if (!pw) {
-        throw new Error("Import abgebrochen – kein Passwort eingegeben.");
+        throw new Error("Import canceled — no password entered.");
       }
       const data = await decryptLegacyExport(
         pw,
@@ -2096,7 +2849,7 @@
   function formatCurrency(value, currency) {
     const num = Number(value) || 0;
     try {
-      return new Intl.NumberFormat("de-DE", {
+      return new Intl.NumberFormat(getLocale(), {
         style: "currency",
         currency: currency || "EUR",
         maximumFractionDigits: 2
@@ -2110,14 +2863,14 @@
     if (!dateLike) return "";
     const d = new Date(dateLike);
     if (isNaN(d)) return "";
-    return d.toLocaleDateString("de-DE", { month: "short", year: "numeric" });
+    return d.toLocaleDateString(getLocale(), { month: "short", year: "numeric" });
   }
 
   function formatDateShort(dateLike) {
     if (!dateLike) return "–";
     const d = new Date(dateLike);
     if (isNaN(d)) return "–";
-    return d.toLocaleDateString("de-DE");
+    return d.toLocaleDateString(getLocale());
   }
 
   function makeId(prefix) {
