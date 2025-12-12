@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <title>Budget Studio</title>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="stylesheet" href="css/styles.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-  <script defer src="js/app.js"></script>
+  <script defer src="js/app.js?v=2025-12-12-2"></script>
 </head>
 <body>
   <div class="app-shell">
@@ -17,25 +17,26 @@
         </div>
         <div>
           <h1>Kredit &amp; Budget Studio</h1>
-          <p>Dein persönliches Finanz-Cockpit</p>
+          <p data-i18n="brandSubtitle">Dein persönliches Finanz-Cockpit</p>
         </div>
       </div>
 
       <form id="profileForm" class="card card--sidebar">
-        <h2>Neues Profil</h2>
+        <h2 data-i18n="newProfileTitle">Neues Profil</h2>
 
         <label>
-          Profilname
+          <span data-i18n="profileNameLabel">Profilname</span>
           <input
             id="profileNameInput"
             type="text"
             required
-            placeholder="z.B. Ultrich Privat"
+            placeholder="Name"
+            data-i18n-placeholder="profileNamePlaceholder"
           />
         </label>
 
         <label>
-          Basiswährung
+          <span data-i18n="baseCurrencyLabel">Basiswährung</span>
           <select id="profileCurrencySelect">
             <option value="EUR">€ Euro (EUR)</option>
             <option value="USD">$ US-Dollar (USD)</option>
@@ -46,47 +47,49 @@
 
         <!-- Avatar-Auswahl (per Klick) -->
         <div class="avatar-picker">
-          <span class="avatar-picker__label">Profil-Avatar</span>
+          <span class="avatar-picker__label" data-i18n="profileAvatarLabel">Profil-Avatar</span>
           <div id="avatarPickerFormGrid" class="avatar-picker__grid"></div>
           <input id="profileAvatarId" type="hidden" />
         </div>
 
         <label>
-          Profil-Passwort
+          <span data-i18n="profilePasswordLabel">Profil-Passwort</span>
           <input
             id="profilePassword"
             type="password"
             required
             minlength="4"
             placeholder="Mind. 4 Zeichen"
+            data-i18n-placeholder="profilePasswordPlaceholder"
           />
         </label>
 
         <label>
-          Passwort wiederholen
+          <span data-i18n="profilePasswordConfirmLabel">Passwort wiederholen</span>
           <input
             id="profilePasswordConfirm"
             type="password"
             required
             minlength="4"
             placeholder="Noch einmal eingeben"
+            data-i18n-placeholder="profilePasswordConfirmPlaceholder"
           />
         </label>
 
-        <button type="submit" class="btn btn--primary">Profil anlegen</button>
+        <button type="submit" class="btn btn--primary" data-i18n="createProfileBtn">Profil anlegen</button>
       </form>
 
       <div class="card card--sidebar">
         <div class="card__header">
-          <h2>Profile</h2>
+          <h2 data-i18n="profilesTitle">Profile</h2>
         </div>
         <ul id="profileList" class="profile-list"></ul>
       </div>
 
       <div class="sidebar__footer">
         <small>
-          Alle Daten werden lokal im Browser gespeichert.
-          Exportierte Profile können verschlüsselt werden.
+          <span data-i18n="sidebarFooterLine1">Alle Daten werden lokal im Browser gespeichert.</span>
+          <span data-i18n="sidebarFooterLine2">Exportierte Profile können verschlüsselt werden.</span>
         </small>
       </div>
     </aside>
@@ -94,13 +97,22 @@
     <main class="main">
       <header class="main-header">
         <div class="main-header__title">
-          <h2 id="activeProfileName">Kein Profil ausgewählt</h2>
+          <h2 id="activeProfileName">No profile selected</h2>
           <p id="activeProfileMeta" class="muted">
-            Lege zuerst ein Profil an, um Kredite und Ausgaben zu verwalten.
+            Create a profile first to manage credits and expenses.
           </p>
 
           <div class="display-currency">
-            <span>Anzeigen in</span>
+            <span data-i18n="languageLabel">Language</span>
+            <select id="languageSelect">
+              <option value="en">English</option>
+              <option value="fr">Français</option>
+              <option value="de">Deutsch</option>
+            </select>
+          </div>
+
+          <div class="display-currency">
+            <span data-i18n="displayCurrencyLabel">Display currency</span>
             <select id="displayCurrencySelect"></select>
           </div>
         </div>
@@ -110,31 +122,21 @@
             id="themeToggleBtn"
             type="button"
             class="btn btn--ghost btn--icon"
-            aria-label="Dark/Light umschalten"
+            aria-label="Toggle dark/light"
+            data-i18n-aria-label="themeToggleAria"
           >
             <img
               id="themeToggleIcon"
               class="icon-img"
               src="photos/icon-theme-dark.svg"
-              alt="Theme umschalten"
+              alt="Toggle theme"
+              data-i18n-alt="themeToggleAlt"
             />
           </button>
 
-          <button
-            id="changeAvatarBtn"
-            type="button"
-            class="btn btn--ghost"
-          >
-            Avatar ändern
-          </button>
+          <button id="changeAvatarBtn" type="button" class="btn btn--ghost" data-i18n="changeAvatarBtn">Change avatar</button>
 
-          <button
-            id="setProfilePasswordBtn"
-            type="button"
-            class="btn btn--ghost"
-          >
-            Profil-Passwort
-          </button>
+          <button id="setProfilePasswordBtn" type="button" class="btn btn--ghost" data-i18n="profilePasswordBtn">Profile password</button>
 
           <input
             id="importProfileInput"
@@ -143,56 +145,40 @@
             hidden
           />
 
-          <button id="importProfileBtn" type="button" class="btn btn--ghost">
-            Importieren
-          </button>
+          <button id="importProfileBtn" type="button" class="btn btn--ghost" data-i18n="importBtn">Import</button>
 
-          <button
-            id="exportProfileBtn"
-            type="button"
-            class="btn btn--ghost"
-            disabled
-          >
-            Exportieren
-          </button>
+          <button id="exportProfileBtn" type="button" class="btn btn--ghost" disabled data-i18n="exportBtn">Export</button>
 
-          <button
-            id="deleteProfileBtn"
-            type="button"
-            class="btn btn--danger"
-            disabled
-          >
-            Profil löschen
-          </button>
+          <button id="deleteProfileBtn" type="button" class="btn btn--danger" disabled data-i18n="deleteProfileBtn">Delete profile</button>
         </div>
       </header>
 
       <section class="summary-grid">
         <article class="summary-card">
-          <h3>Einnahmen / Monat (Anzeige)</h3>
+          <h3 data-i18n="summaryIncomeTitle">Income / month (display)</h3>
           <p id="summaryIncome" class="summary-card__value">–</p>
           <p class="summary-card__hint">
-            Alle Einnahmen, umgerechnet in die Anzeige-Währung.
+            <span data-i18n="summaryIncomeHint">All income converted into the display currency.</span>
           </p>
         </article>
 
         <article class="summary-card">
-          <h3>Fixkosten / Monat</h3>
+          <h3 data-i18n="summaryExpensesTitle">Fixed costs / month</h3>
           <p id="summaryExpenses" class="summary-card__value">–</p>
-          <p class="summary-card__hint">Miete, Handy, Essen …</p>
+          <p class="summary-card__hint" data-i18n="summaryExpensesHint">Rent, phone, groceries …</p>
         </article>
 
         <article class="summary-card">
-          <h3>Kreditraten / Monat</h3>
+          <h3 data-i18n="summaryCreditsTitle">Credit payments / month</h3>
           <p id="summaryCredits" class="summary-card__value">–</p>
-          <p class="summary-card__hint">Summe aller aktiven Kredite</p>
+          <p class="summary-card__hint" data-i18n="summaryCreditsHint">Sum of all active credits</p>
         </article>
 
         <article class="summary-card summary-card--highlight">
-          <h3>Sparpotenzial</h3>
+          <h3 data-i18n="summarySavingsTitle">Savings potential</h3>
           <p id="summarySavings" class="summary-card__value">–</p>
           <p id="summaryCumulative" class="summary-card__hint">
-            Bis jetzt gespart: –
+            Saved so far: –
           </p>
           <p id="summaryHealth" class="summary-card__badge">–</p>
         </article>
@@ -202,12 +188,14 @@
         <div class="layout-grid__col">
           <section class="card">
             <header class="card__header">
-              <h3>Währungen</h3>
+              <h3 data-i18n="currenciesTitle">Währungen</h3>
+              <span id="ratesStatus" class="muted small"></span>
               <button
                 id="refreshRatesBtn"
                 type="button"
                 class="btn btn--ghost btn--icon"
                 title="Wechselkurse aktualisieren"
+                data-i18n-title="refreshRatesTitle"
               >
                 ↻
               </button>
@@ -215,7 +203,7 @@
 
             <form id="currencyForm" class="form-grid">
               <label>
-                Code
+                <span data-i18n="currencyCodeLabel">Code</span>
                 <input
                   id="currencyCode"
                   type="text"
@@ -225,7 +213,7 @@
               </label>
 
               <label>
-                Kurs
+                <span data-i18n="currencyRateLabel">Kurs</span>
                 <input
                   id="currencyRate"
                   type="number"
@@ -236,13 +224,11 @@
                 />
               </label>
 
-              <button type="submit" class="btn btn--primary form-full">
-                Währung hinzufügen
-              </button>
+              <button type="submit" class="btn btn--primary form-full" data-i18n="addCurrencyBtn">Währung hinzufügen</button>
             </form>
 
             <p class="muted small">
-              Wechselkurse werden automatisch per Online-API (mit Offline-Backup) geladen.
+              <span data-i18n="ratesHint">Wechselkurse werden automatisch per Online-API (mit Offline-Backup) geladen.</span>
             </p>
 
             <div id="currencyList" class="item-list"></div>
@@ -250,22 +236,23 @@
 
           <section class="card">
             <header class="card__header">
-              <h3>Einnahmen</h3>
+              <h3 data-i18n="incomeTitle">Einnahmen</h3>
             </header>
 
             <form id="incomeForm" class="form-grid">
               <label>
-                Beschreibung
+                <span data-i18n="incomeDescLabel">Beschreibung</span>
                 <input
                   id="incomeLabel"
                   type="text"
                   required
                   placeholder="z.B. Gehalt"
+                  data-i18n-placeholder="incomeDescPlaceholder"
                 />
               </label>
 
               <label>
-                Betrag
+                <span data-i18n="amountLabel">Betrag</span>
                 <input
                   id="incomeAmount"
                   type="number"
@@ -277,32 +264,30 @@
               </label>
 
               <label>
-                Währung
+                <span data-i18n="currencyLabel">Währung</span>
                 <select id="incomeCurrency"></select>
               </label>
 
               <label>
-                Rhythmus
+                <span data-i18n="frequencyLabel">Rhythmus</span>
                 <select id="incomeFrequency">
-                  <option value="monthly">monatlich</option>
-                  <option value="yearly">jährlich</option>
-                  <option value="once">einmalig</option>
+                  <option value="monthly" data-i18n="freqMonthly">monatlich</option>
+                  <option value="yearly" data-i18n="freqYearly">jährlich</option>
+                  <option value="once" data-i18n="freqOnce">einmalig</option>
                 </select>
               </label>
 
               <label>
-                Startdatum
+                <span data-i18n="startDateLabel">Startdatum</span>
                 <input id="incomeStartDate" type="date" />
               </label>
 
               <label>
-                Enddatum
+                <span data-i18n="endDateLabel">Enddatum</span>
                 <input id="incomeEndDate" type="date" />
               </label>
 
-              <button type="submit" class="btn btn--primary form-full">
-                Einnahme hinzufügen
-              </button>
+              <button type="submit" class="btn btn--primary form-full" data-i18n="addIncomeBtn">Einnahme hinzufügen</button>
             </form>
 
             <div id="incomeList" class="item-list"></div>
@@ -310,24 +295,24 @@
 
           <section class="card">
             <header class="card__header">
-              <h3>Ausgaben</h3>
+              <h3 data-i18n="expensesTitle">Ausgaben</h3>
             </header>
 
             <form id="expenseForm" class="form-grid">
               <label>
-                Kategorie
+                <span data-i18n="categoryLabel">Kategorie</span>
                 <select id="expenseCategory">
-                  <option value="rent">Miete (Wohnen)</option>
-                  <option value="mobile">Mobilfunk</option>
-                  <option value="food">Essen / Lebensmittel</option>
-                  <option value="transport">Transport</option>
-                  <option value="insurance">Versicherung</option>
-                  <option value="other">Sonstiges</option>
+                  <option value="rent" data-i18n="catRent">Miete (Wohnen)</option>
+                  <option value="mobile" data-i18n="catMobile">Mobilfunk</option>
+                  <option value="food" data-i18n="catFood">Essen / Lebensmittel</option>
+                  <option value="transport" data-i18n="catTransport">Transport</option>
+                  <option value="insurance" data-i18n="catInsurance">Versicherung</option>
+                  <option value="other" data-i18n="catOther">Sonstiges</option>
                 </select>
               </label>
 
               <label>
-                Betrag
+                <span data-i18n="amountLabel">Betrag</span>
                 <input
                   id="expenseAmount"
                   type="number"
@@ -338,40 +323,39 @@
               </label>
 
               <label>
-                Beschreibung
+                <span data-i18n="incomeDescLabel">Beschreibung</span>
                 <input
                   id="expenseLabel"
                   type="text"
                   placeholder="Optional (z.B. Netflix)"
+                  data-i18n-placeholder="expenseDescPlaceholder"
                 />
               </label>
 
               <label>
-                Währung
+                <span data-i18n="currencyLabel">Währung</span>
                 <select id="expenseCurrency"></select>
               </label>
 
               <label>
-                Rhythmus
+                <span data-i18n="frequencyLabel">Rhythmus</span>
                 <select id="expenseFrequency">
-                  <option value="monthly">monatlich</option>
-                  <option value="once">einmalig</option>
+                  <option value="monthly" data-i18n="freqMonthly">monatlich</option>
+                  <option value="once" data-i18n="freqOnce">einmalig</option>
                 </select>
               </label>
 
               <label>
-                Startdatum
+                <span data-i18n="startDateLabel">Startdatum</span>
                 <input id="expenseStartDate" type="date" />
               </label>
 
               <label>
-                Enddatum
+                <span data-i18n="endDateLabel">Enddatum</span>
                 <input id="expenseEndDate" type="date" />
               </label>
 
-              <button type="submit" class="btn btn--primary form-full">
-                Ausgabe hinzufügen
-              </button>
+              <button type="submit" class="btn btn--primary form-full" data-i18n="addExpenseBtn">Ausgabe hinzufügen</button>
             </form>
 
             <div id="expenseList" class="item-list"></div>
@@ -379,36 +363,38 @@
 
           <section class="card">
             <header class="card__header">
-              <h3>Kredite</h3>
+              <h3 data-i18n="creditsTitle">Kredite</h3>
             </header>
 
             <form id="creditForm" class="form-grid">
               <label>
-                Name
+                <span data-i18n="creditNameLabel">Name</span>
                 <input
                   id="creditName"
                   type="text"
                   required
                   placeholder="z.B. Autokredit"
+                  data-i18n-placeholder="creditNamePlaceholder"
                 />
               </label>
 
               <label>
-                Bank / Anbieter
+                <span data-i18n="creditLenderLabel">Bank / Anbieter</span>
                 <input
                   id="creditLender"
                   type="text"
                   placeholder="z.B. Sparkasse"
+                  data-i18n-placeholder="creditLenderPlaceholder"
                 />
               </label>
 
               <label>
-                Start
+                <span data-i18n="startLabel">Start</span>
                 <input id="creditStartDate" type="date" required />
               </label>
 
               <label>
-                Rate / Monat
+                <span data-i18n="creditRateLabel">Rate / Monat</span>
                 <input
                   id="creditMonthlyRate"
                   type="number"
@@ -419,7 +405,7 @@
               </label>
 
               <label>
-                Anzahl Raten
+                <span data-i18n="creditInstallmentsLabel">Anzahl Raten</span>
                 <input
                   id="creditInstallments"
                   type="number"
@@ -429,24 +415,23 @@
               </label>
 
               <label>
-                Zinssatz p.a. (%)
+                <span data-i18n="creditInterestLabel">Zinssatz p.a. (%)</span>
                 <input
                   id="creditInterestRate"
                   type="number"
                   step="0.01"
                   min="0"
                   placeholder="z.B. 4.5"
+                  data-i18n-placeholder="creditInterestPlaceholder"
                 />
               </label>
 
               <label class="form-full">
-                Kredit-Währung
+                <span data-i18n="creditCurrencyLabel">Kredit-Währung</span>
                 <select id="creditCurrency"></select>
               </label>
 
-              <button type="submit" class="btn btn--primary form-full">
-                Kredit hinzufügen
-              </button>
+              <button type="submit" class="btn btn--primary form-full" data-i18n="addCreditBtn">Kredit hinzufügen</button>
             </form>
 
             <div id="creditList" class="item-list"></div>
@@ -457,21 +442,21 @@
           <section class="charts-grid">
             <article class="card">
               <header class="card__header">
-                <h3>Monatsbudget (Anzeige-Währung)</h3>
+                <h3 data-i18n="chartBudgetTitle">Monatsbudget (Anzeige-Währung)</h3>
               </header>
               <canvas id="budgetPie"></canvas>
             </article>
 
             <article class="card">
               <header class="card__header">
-                <h3>Sparprognose (12 Monate)</h3>
+                <h3 data-i18n="chartForecastTitle">Sparprognose (12 Monate)</h3>
               </header>
               <canvas id="savingsLine"></canvas>
             </article>
 
             <article class="card">
               <header class="card__header">
-                <h3>Kreditvolumen (Rest, Anzeige-Währung)</h3>
+                <h3 data-i18n="chartCreditsTitle">Kreditvolumen (Rest, Anzeige-Währung)</h3>
               </header>
               <canvas id="creditsBar"></canvas>
             </article>
@@ -479,19 +464,19 @@
 
           <section class="card">
             <header class="card__header">
-              <h3>Monatsübersicht</h3>
+              <h3 data-i18n="monthlyOverviewTitle">Monatsübersicht</h3>
             </header>
 
             <div class="table-wrapper">
               <table id="monthlyTable">
                 <thead>
                   <tr>
-                    <th>Monat</th>
-                    <th>Kredite</th>
-                    <th>Fixkosten</th>
-                    <th>Gesamtausgaben</th>
-                    <th>Ersparnis</th>
-                    <th>Status</th>
+                    <th data-i18n="thMonth">Monat</th>
+                    <th data-i18n="thCredits">Kredite</th>
+                    <th data-i18n="thFixed">Fixkosten</th>
+                    <th data-i18n="thTotal">Gesamtausgaben</th>
+                    <th data-i18n="thSavings">Ersparnis</th>
+                    <th data-i18n="thStatus">Status</th>
                   </tr>
                 </thead>
                 <tbody></tbody>
@@ -508,16 +493,14 @@
     <div class="modal__backdrop"></div>
     <div class="modal__content">
       <header class="modal__header">
-        <h3>Avatar auswählen</h3>
-        <button id="avatarModalCloseBtn" type="button" class="btn btn--ghost btn--icon">
+        <h3 data-i18n="avatarModalTitle">Avatar auswählen</h3>
+        <button id="avatarModalCloseBtn" type="button" class="btn btn--ghost btn--icon" aria-label="Close" data-i18n-aria-label="closeBtnAria">
           ×
         </button>
       </header>
       <div id="avatarPickerModalGrid" class="avatar-picker__grid avatar-picker__grid--modal"></div>
       <div class="modal__footer">
-        <button id="avatarModalCancelBtn" type="button" class="btn btn--ghost">
-          Abbrechen
-        </button>
+        <button id="avatarModalCancelBtn" type="button" class="btn btn--ghost" data-i18n="cancelBtn">Abbrechen</button>
       </div>
     </div>
   </div>
