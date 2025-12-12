@@ -60,7 +60,7 @@ The UI supports **English / French / German** via the in‑app language switch.
 - `index.html` — UI layout
 - `css/styles.css` — styles & themes
 - `js/app.js` — state, calculations, charts, rendering, i18n
-- `photos/` — icons & screenshots
+- `photos/` — assets (icons in `photos/icons/`, avatars in `photos/avatars/`)
 
 ## Privacy & data
 - All data is stored locally in your browser (LocalStorage).
