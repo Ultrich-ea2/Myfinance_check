@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Anime avatar 4">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0b1a33"/>
+      <stop offset="1" stop-color="#3aa1ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="26" fill="url(#bg)"/>
+
+  <!-- hair -->
+  <path d="M18 62c2-26 22-44 46-44s44 18 46 44c0 0-12-10-26-14-10-3-18-3-20-3s-10 0-20 3c-14 4-26 14-26 14z" fill="#111827"/>
+  <path d="M26 58c10-22 24-30 38-30 18 0 32 10 38 30-10-8-24-12-38-12s-28 4-38 12z" fill="#1f2937"/>
+
+  <!-- face -->
+  <path d="M38 58c0-16 12-28 26-28s26 12 26 28v16c0 14-10 26-26 26S38 88 38 74V58z" fill="#f2cbb0"/>
+
+  <!-- eyes -->
+  <g>
+    <ellipse cx="48" cy="66" rx="12" ry="10" fill="#ffffff"/>
+    <ellipse cx="80" cy="66" rx="12" ry="10" fill="#ffffff"/>
+
+    <ellipse cx="49" cy="67" rx="7" ry="8" fill="#1f4a7a"/>
+    <ellipse cx="81" cy="67" rx="7" ry="8" fill="#1f4a7a"/>
+
+    <circle cx="52" cy="63" r="2" fill="#ffffff"/>
+    <circle cx="84" cy="63" r="2" fill="#ffffff"/>
+
+    <path d="M36 58c6-6 14-8 20-4" stroke="#111827" stroke-width="3" stroke-linecap="round" fill="none"/>
+    <path d="M72 54c6-4 14-2 20 4" stroke="#111827" stroke-width="3" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- mouth (smirk) -->
+  <path d="M58 86c6 3 10 1 14-2" stroke="#b15d62" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- bangs -->
+  <path d="M34 60c4-16 18-28 30-28 14 0 28 12 30 28-6-10-18-16-30-16S40 50 34 60z" fill="#111827"/>
+  <path d="M58 34c-2 12-10 18-22 26 6-14 10-24 22-26z" fill="#0b1220"/>
+
+  <!-- hoodie collar -->
+  <path d="M34 104c10-10 20-14 30-14s20 4 30 14" fill="none" stroke="#e5f1ff" stroke-opacity="0.55" stroke-width="6" stroke-linecap="round"/>
+</svg>

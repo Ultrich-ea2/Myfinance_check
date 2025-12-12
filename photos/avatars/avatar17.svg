@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Person avatar 2">
+  <defs>
+    <linearGradient id="a17_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#062f2b"/>
+      <stop offset="1" stop-color="#18c9b6"/>
+    </linearGradient>
+    <radialGradient id="a17_vignette" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.10"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.18"/>
+    </radialGradient>
+    <radialGradient id="a17_skin" cx="45%" cy="40%" r="70%">
+      <stop offset="0" stop-color="#f0cfb3"/>
+      <stop offset="0.65" stop-color="#e2b897"/>
+      <stop offset="1" stop-color="#cda282"/>
+    </radialGradient>
+    <linearGradient id="a17_hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0a2a24"/>
+      <stop offset="1" stop-color="#051a16"/>
+    </linearGradient>
+    <linearGradient id="a17_lip" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#b2555c"/>
+      <stop offset="1" stop-color="#c16b6f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="128" height="128" rx="26" fill="url(#a17_bg)"/>
+  <rect width="128" height="128" rx="26" fill="url(#a17_vignette)"/>
+
+  <!-- subtle bokeh -->
+  <g opacity="0.20" fill="#ffffff">
+    <circle cx="26" cy="30" r="10"/>
+    <circle cx="104" cy="28" r="8"/>
+    <circle cx="104" cy="92" r="12"/>
+  </g>
+
+  <!-- shoulders / collar -->
+  <path d="M18 118c12-20 30-30 46-30s34 10 46 30" fill="none" stroke="#eafffb" stroke-opacity="0.45" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- neck -->
+  <path d="M54 88c2 6 6 10 10 10s8-4 10-10" fill="url(#a17_skin)" opacity="0.9"/>
+  <ellipse cx="64" cy="94" rx="14" ry="6" fill="#000000" opacity="0.10"/>
+
+  <!-- head -->
+  <path d="M64 30c-16 0-30 13-30 30s12 34 30 34 30-17 30-34S80 30 64 30z" fill="url(#a17_skin)"/>
+
+  <!-- hair: base + curls -->
+  <path d="M30 62c0-24 16-40 34-40s34 16 34 40c-8-14-18-20-34-20s-26 6-34 20z" fill="url(#a17_hair)"/>
+  <g fill="#0b2f28" opacity="0.92">
+    <circle cx="38" cy="44" r="7"/>
+    <circle cx="50" cy="38" r="7"/>
+    <circle cx="64" cy="36" r="7"/>
+    <circle cx="78" cy="38" r="7"/>
+    <circle cx="90" cy="44" r="7"/>
+    <circle cx="34" cy="56" r="6"/>
+    <circle cx="94" cy="56" r="6"/>
+  </g>
+
+  <!-- ears -->
+  <ellipse cx="36" cy="64" rx="5" ry="7" fill="url(#a17_skin)" opacity="0.9"/>
+  <ellipse cx="92" cy="64" rx="5" ry="7" fill="url(#a17_skin)" opacity="0.9"/>
+
+  <!-- brows -->
+  <path d="M40 56c7-6 16-7 24-2" stroke="#061a16" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.85"/>
+  <path d="M88 56c-7-6-16-7-24-2" stroke="#061a16" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.85"/>
+
+  <!-- eyes -->
+  <g>
+    <ellipse cx="48" cy="68" rx="10" ry="7" fill="#ffffff" opacity="0.92"/>
+    <ellipse cx="80" cy="68" rx="10" ry="7" fill="#ffffff" opacity="0.92"/>
+
+    <circle cx="48" cy="69" r="4.2" fill="#0f172a"/>
+    <circle cx="80" cy="69" r="4.2" fill="#0f172a"/>
+    <circle cx="49.5" cy="67.5" r="1.4" fill="#ffffff" opacity="0.9"/>
+    <circle cx="81.5" cy="67.5" r="1.4" fill="#ffffff" opacity="0.9"/>
+
+    <path d="M40 67c3-3 6-4 16-4" stroke="#0b1f1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6"/>
+    <path d="M72 63c9 0 12 1 16 4" stroke="#0b1f1a" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6"/>
+  </g>
+
+  <!-- nose -->
+  <path d="M64 70c-2 3-2 6 1 8" stroke="#b88e73" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.7"/>
+
+  <!-- mouth -->
+  <path d="M54 84c6 5 14 5 20 0" stroke="url(#a17_lip)" stroke-width="3" stroke-linecap="round" fill="none"/>
+
+  <!-- cheek warmth -->
+  <g opacity="0.18" fill="#ff7f93">
+    <ellipse cx="44" cy="78" rx="8" ry="5"/>
+    <ellipse cx="84" cy="78" rx="8" ry="5"/>
+  </g>
+
+  <!-- earring -->
+  <circle cx="96" cy="74" r="4.5" fill="#ffffff" opacity="0.75"/>
+  <circle cx="96" cy="74" r="1.6" fill="#14b8a6" opacity="0.75"/>
+</svg>

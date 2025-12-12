@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Person avatar 5">
+  <defs>
+    <linearGradient id="a20_bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1f2937"/>
+      <stop offset="1" stop-color="#f7a81c"/>
+    </linearGradient>
+    <radialGradient id="a20_vignette" cx="50%" cy="40%" r="80%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.08"/>
+      <stop offset="1" stop-color="#000000" stop-opacity="0.22"/>
+    </radialGradient>
+    <radialGradient id="a20_skin" cx="46%" cy="38%" r="70%">
+      <stop offset="0" stop-color="#9a6544"/>
+      <stop offset="0.7" stop-color="#845238"/>
+      <stop offset="1" stop-color="#6e3f2c"/>
+    </radialGradient>
+    <linearGradient id="a20_hair" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0b1220"/>
+      <stop offset="1" stop-color="#050816"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="128" height="128" rx="26" fill="url(#a20_bg)"/>
+  <rect width="128" height="128" rx="26" fill="url(#a20_vignette)"/>
+
+  <!-- shoulders -->
+  <path d="M20 118c12-18 28-28 44-28s32 10 44 28" fill="none" stroke="#fff7ed" stroke-opacity="0.40" stroke-width="10" stroke-linecap="round"/>
+
+  <!-- neck -->
+  <path d="M54 90c2 7 6 11 10 11s8-4 10-11" fill="url(#a20_skin)" opacity="0.92"/>
+  <ellipse cx="64" cy="96" rx="14" ry="6" fill="#000000" opacity="0.10"/>
+
+  <!-- head -->
+  <path d="M64 30c-16 0-30 13-30 30s12 34 30 34 30-17 30-34S80 30 64 30z" fill="url(#a20_skin)"/>
+
+  <!-- hair (fade + top volume) -->
+  <path d="M34 66c0-24 15-40 30-40 18 0 30 16 30 40-9-11-19-15-30-15S43 55 34 66z" fill="url(#a20_hair)"/>
+  <path d="M42 54c6-10 12-14 22-14s16 4 22 14c-10-5-14-6-22-6s-12 1-22 6z" fill="#111827" opacity="0.75"/>
+
+  <!-- ears -->
+  <ellipse cx="36" cy="66" rx="5" ry="7" fill="url(#a20_skin)" opacity="0.9"/>
+  <ellipse cx="92" cy="66" rx="5" ry="7" fill="url(#a20_skin)" opacity="0.9"/>
+
+  <!-- brows -->
+  <path d="M40 58c7-5 15-6 22-2" stroke="#050816" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.75"/>
+  <path d="M88 58c-7-5-15-6-22-2" stroke="#050816" stroke-width="3" stroke-linecap="round" fill="none" opacity="0.75"/>
+
+  <!-- eyes -->
+  <g>
+    <ellipse cx="48" cy="70" rx="9.5" ry="6.5" fill="#ffffff" opacity="0.92"/>
+    <ellipse cx="80" cy="70" rx="9.5" ry="6.5" fill="#ffffff" opacity="0.92"/>
+    <circle cx="48" cy="71" r="4" fill="#0b1220"/>
+    <circle cx="80" cy="71" r="4" fill="#0b1220"/>
+    <circle cx="49.5" cy="69.5" r="1.4" fill="#ffffff" opacity="0.9"/>
+    <circle cx="81.5" cy="69.5" r="1.4" fill="#ffffff" opacity="0.9"/>
+  </g>
+
+  <!-- nose -->
+  <path d="M64 72c-2 3-2 6 1 8" stroke="#6f412f" stroke-width="2" stroke-linecap="round" fill="none" opacity="0.6"/>
+
+  <!-- mouth + stubble hint -->
+  <path d="M56 86c5 4 11 4 16 0" stroke="#b05d62" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M52 90c4 4 20 4 24 0" stroke="#050816" stroke-opacity="0.18" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+  <!-- cheek warmth -->
+  <g opacity="0.12" fill="#ff7a7a">
+    <ellipse cx="44" cy="79" rx="8" ry="5"/>
+    <ellipse cx="84" cy="79" rx="8" ry="5"/>
+  </g>
+</svg>
