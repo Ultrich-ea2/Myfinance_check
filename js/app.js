@@ -86,6 +86,7 @@
       chartBudgetTitle: "Monthly budget (display currency)",
       chartForecastTitle: "Savings forecast (12 months)",
       chartCreditsTitle: "Credit volume (remaining, display)",
+      creditsRemainingTotalToday: "Remaining total (today): {amount}",
       monthlyOverviewTitle: "Monthly overview",
       thMonth: "Month",
       thCredits: "Credits",
@@ -102,10 +103,51 @@
       badgeVeryHealthy: "Very healthy savings level ({pct} %)",
       badgeOkSavings: "OK, savings rate {pct} %",
       languageLabel: "Language",
+      logoAlt: "Budget Studio logo",
       noAvatarShort: "None",
       avatarNone: "No avatar",
       avatarNoneCircle: "Ø",
       avatarNoneLabel: "None",
+
+      avatarOcean: "Ocean",
+      avatarGreen: "Green",
+      avatarSunset: "Sunset",
+      avatarIndigo: "Indigo",
+      avatarRose: "Rose",
+      avatarFusion: "Fusion",
+      avatarAurora: "Aurora",
+      avatarCoral: "Coral",
+      avatarSkyline: "Skyline",
+      avatarBreeze: "Breeze",
+      avatarGlow: "Glow",
+      avatarForest: "Forest",
+      avatarLagoon: "Lagoon",
+      avatarCrimson: "Crimson",
+      avatarMeadow: "Meadow",
+      avatarTricolor: "Tricolor",
+      avatarAnimeNight: "Anime Night",
+      avatarAnimeMint: "Anime Mint",
+      avatarAnimePop: "Anime Pop",
+      avatarAnimeSky: "Anime Sky",
+      avatarAnimeAmber: "Anime Amber",
+      avatarAnimeViolet: "Anime Violet",
+      avatarPersonPorcelain: "Person (Porcelain)",
+      avatarPersonSand: "Person (Sand)",
+      avatarPersonHoney: "Person (Honey)",
+      avatarPersonBronze: "Person (Bronze)",
+      avatarPersonCocoa: "Person (Cocoa)",
+      avatarPersonEbony: "Person (Ebony)",
+
+      authLockedTitle: "Profile locked",
+      authLockedHint: "Enter the password to unlock \"{name}\".",
+      authImportTitle: "Encrypted import",
+      authImportHint: "Enter the password to import \"{name}\".",
+      authPasswordPlaceholder: "Password",
+      authUnlockBtn: "Unlock",
+      authImportBtn: "Import",
+      authErrEmptyPassword: "Please enter a password.",
+      authErrIncorrectPassword: "Password is incorrect.",
+      authErrImportFailed: "Import failed: {msg}",
       errPasswordMin: "Please set a password with at least 4 characters.",
       errPasswordMismatch: "Passwords do not match.",
       errSelectProfileFirst: "Please select a profile first.",
@@ -250,6 +292,7 @@
       chartBudgetTitle: "Budget mensuel (devise d’affichage)",
       chartForecastTitle: "Prévision d’épargne (12 mois)",
       chartCreditsTitle: "Volume de crédit (reste, affichage)",
+      creditsRemainingTotalToday: "Reste total (aujourd’hui) : {amount}",
       monthlyOverviewTitle: "Aperçu mensuel",
       thMonth: "Mois",
       thCredits: "Crédits",
@@ -266,10 +309,51 @@
       badgeVeryHealthy: "Épargne très saine ({pct} %)",
       badgeOkSavings: "OK, taux d’épargne {pct} %",
       languageLabel: "Langue",
+      logoAlt: "Logo Budget Studio",
       noAvatarShort: "Aucun",
       avatarNone: "Pas d’avatar",
       avatarNoneCircle: "Ø",
       avatarNoneLabel: "Aucun",
+
+      avatarOcean: "Océan",
+      avatarGreen: "Vert",
+      avatarSunset: "Coucher de soleil",
+      avatarIndigo: "Indigo",
+      avatarRose: "Rose",
+      avatarFusion: "Fusion",
+      avatarAurora: "Aurore",
+      avatarCoral: "Corail",
+      avatarSkyline: "Horizon",
+      avatarBreeze: "Brise",
+      avatarGlow: "Éclat",
+      avatarForest: "Forêt",
+      avatarLagoon: "Lagon",
+      avatarCrimson: "Cramoisi",
+      avatarMeadow: "Prairie",
+      avatarTricolor: "Tricolore",
+      avatarAnimeNight: "Anime Nuit",
+      avatarAnimeMint: "Anime Menthe",
+      avatarAnimePop: "Anime Pop",
+      avatarAnimeSky: "Anime Ciel",
+      avatarAnimeAmber: "Anime Ambre",
+      avatarAnimeViolet: "Anime Violette",
+      avatarPersonPorcelain: "Personne (Porcelaine)",
+      avatarPersonSand: "Personne (Sable)",
+      avatarPersonHoney: "Personne (Miel)",
+      avatarPersonBronze: "Personne (Bronze)",
+      avatarPersonCocoa: "Personne (Cacao)",
+      avatarPersonEbony: "Personne (Ébène)",
+
+      authLockedTitle: "Profil verrouillé",
+      authLockedHint: "Saisissez le mot de passe pour déverrouiller \"{name}\".",
+      authImportTitle: "Import chiffré",
+      authImportHint: "Saisissez le mot de passe pour importer \"{name}\".",
+      authPasswordPlaceholder: "Mot de passe",
+      authUnlockBtn: "Déverrouiller",
+      authImportBtn: "Importer",
+      authErrEmptyPassword: "Veuillez saisir un mot de passe.",
+      authErrIncorrectPassword: "Mot de passe incorrect.",
+      authErrImportFailed: "Échec de l’import : {msg}",
       errPasswordMin: "Veuillez définir un mot de passe d’au moins 4 caractères.",
       errPasswordMismatch: "Les deux mots de passe ne correspondent pas.",
       errSelectProfileFirst: "Veuillez d’abord sélectionner un profil.",
@@ -416,6 +500,7 @@
       chartBudgetTitle: "Monatsbudget (Anzeige-Währung)",
       chartForecastTitle: "Sparprognose (12 Monate)",
       chartCreditsTitle: "Kreditvolumen (Rest, Anzeige-Währung)",
+      creditsRemainingTotalToday: "Rest gesamt (heute): {amount}",
       monthlyOverviewTitle: "Monatsübersicht",
       thMonth: "Monat",
       thCredits: "Kredite",
@@ -432,10 +517,51 @@
       badgeVeryHealthy: "Sehr gesundes Sparlevel ({pct} %)",
       badgeOkSavings: "OK, Sparquote {pct} %",
       languageLabel: "Sprache",
+      logoAlt: "Budget Studio Logo",
       noAvatarShort: "Kein",
       avatarNone: "Kein Avatar",
       avatarNoneCircle: "Ø",
       avatarNoneLabel: "Kein",
+
+      avatarOcean: "Ozean",
+      avatarGreen: "Grün",
+      avatarSunset: "Sonnenuntergang",
+      avatarIndigo: "Indigo",
+      avatarRose: "Rose",
+      avatarFusion: "Fusion",
+      avatarAurora: "Aurora",
+      avatarCoral: "Koralle",
+      avatarSkyline: "Horizont",
+      avatarBreeze: "Brise",
+      avatarGlow: "Leuchten",
+      avatarForest: "Wald",
+      avatarLagoon: "Lagune",
+      avatarCrimson: "Purpur",
+      avatarMeadow: "Wiese",
+      avatarTricolor: "Tricolor",
+      avatarAnimeNight: "Anime Nacht",
+      avatarAnimeMint: "Anime Minze",
+      avatarAnimePop: "Anime Pop",
+      avatarAnimeSky: "Anime Himmel",
+      avatarAnimeAmber: "Anime Amber",
+      avatarAnimeViolet: "Anime Violett",
+      avatarPersonPorcelain: "Person (Porzellan)",
+      avatarPersonSand: "Person (Sand)",
+      avatarPersonHoney: "Person (Honig)",
+      avatarPersonBronze: "Person (Bronze)",
+      avatarPersonCocoa: "Person (Kakao)",
+      avatarPersonEbony: "Person (Ebenholz)",
+
+      authLockedTitle: "Profil gesperrt",
+      authLockedHint: "Passwort eingeben, um \"{name}\" zu entsperren.",
+      authImportTitle: "Verschlüsselter Import",
+      authImportHint: "Passwort eingeben, um \"{name}\" zu importieren.",
+      authPasswordPlaceholder: "Passwort",
+      authUnlockBtn: "Entsperren",
+      authImportBtn: "Importieren",
+      authErrEmptyPassword: "Bitte ein Passwort eingeben.",
+      authErrIncorrectPassword: "Passwort ist falsch.",
+      authErrImportFailed: "Import fehlgeschlagen: {msg}",
       errPasswordMin: "Bitte ein Passwort mit mindestens 4 Zeichen setzen.",
       errPasswordMismatch: "Die beiden Passwörter stimmen nicht überein.",
       errSelectProfileFirst: "Bitte zuerst ein Profil auswählen.",
@@ -530,6 +656,16 @@
     } catch (e) {}
     document.documentElement.lang = normalized;
     applyI18n();
+
+    setupAvatarPickers();
+    if (dom.profileAvatarId) {
+      markAvatarSelection(dom.avatarPickerFormGrid, dom.profileAvatarId.value);
+    }
+    const profile = getActiveProfile();
+    if (profile) {
+      markAvatarSelection(dom.avatarPickerModalGrid, profile.avatarId || "");
+    }
+
     render();
   }
 
@@ -607,21 +743,38 @@
   };
 
   const AVATAR_OPTIONS = [
-    { file: "", label: "Kein Avatar" },
-    { file: "avatar1.svg", label: "Ocean" },
-    { file: "avatar2.svg", label: "Green" },
-    { file: "avatar3.svg", label: "Sunset" },
-    { file: "avatar4.svg", label: "Indigo" },
-    { file: "avatar5.svg", label: "Rose" },
-    { file: "avatar6.svg", label: "Fusion" }
+    { file: "" },
+    { file: "avatar1.svg", labelKey: "avatarCoral" },
+    { file: "avatar2.svg", labelKey: "avatarSkyline" },
+    { file: "avatar3.svg", labelKey: "avatarBreeze" },
+    { file: "avatar4.svg", labelKey: "avatarGlow" },
+    { file: "avatar5.svg", labelKey: "avatarForest" },
+    { file: "avatar6.svg", labelKey: "avatarLagoon" },
+    { file: "avatar7.svg", labelKey: "avatarCrimson" },
+    { file: "avatar8.svg", labelKey: "avatarMeadow" },
+    { file: "avatar9.svg", labelKey: "avatarTricolor" },
+    { file: "avatar10.svg", labelKey: "avatarAnimeNight" },
+    { file: "avatar11.svg", labelKey: "avatarAnimeMint" },
+    { file: "avatar12.svg", labelKey: "avatarAnimePop" },
+    { file: "avatar13.svg", labelKey: "avatarAnimeSky" },
+    { file: "avatar14.svg", labelKey: "avatarAnimeAmber" },
+    { file: "avatar15.svg", labelKey: "avatarAnimeViolet" },
+    { file: "avatar16.svg", labelKey: "avatarPersonPorcelain" },
+    { file: "avatar17.svg", labelKey: "avatarPersonSand" },
+    { file: "avatar18.svg", labelKey: "avatarPersonHoney" },
+    { file: "avatar19.svg", labelKey: "avatarPersonBronze" },
+    { file: "avatar20.svg", labelKey: "avatarPersonCocoa" },
+    { file: "avatar21.svg", labelKey: "avatarPersonEbony" }
   ];
 
   const state = {
     profiles: [],
-    activeProfileId: null
+    activeProfileId: null,
+    pendingImport: null
   };
 
   const sessionUnlocked = new Set();
+  let authMode = "none"; // none | unlock | import
   const dom = {};
   const charts = {
     budgetPie: null,
@@ -641,6 +794,17 @@
     initCharts();
     applyI18n();
     render();
+    startLiveNowTicker();
+  }
+
+  function startLiveNowTicker() {
+    // Keep time-based values (credits remaining) fresh while the app is open.
+    // Light touch: only updates charts; render() remains event-driven.
+    window.setInterval(() => {
+      const selected = getSelectedProfile();
+      const profile = selected && isProfileUnlocked(selected) ? selected : null;
+      updateCharts(profile);
+    }, 60 * 1000);
   }
 
   function cacheDom() {
@@ -661,6 +825,9 @@
 
     dom.activeProfileName = document.getElementById("activeProfileName");
     dom.activeProfileMeta = document.getElementById("activeProfileMeta");
+    dom.activeProfileAvatar = document.getElementById("activeProfileAvatar");
+    dom.activeProfileAvatarImg = document.getElementById("activeProfileAvatarImg");
+    dom.activeProfileAvatarFallback = document.getElementById("activeProfileAvatarFallback");
     dom.exportProfileBtn = document.getElementById("exportProfileBtn");
     dom.deleteProfileBtn = document.getElementById("deleteProfileBtn");
     dom.importProfileBtn = document.getElementById("importProfileBtn");
@@ -670,6 +837,13 @@
     dom.displayCurrencySelect = document.getElementById("displayCurrencySelect");
     dom.setProfilePasswordBtn = document.getElementById("setProfilePasswordBtn");
     dom.languageSelect = document.getElementById("languageSelect");
+
+    dom.authPanel = document.getElementById("authPanel");
+    dom.authPanelTitle = document.getElementById("authPanelTitle");
+    dom.authPanelHint = document.getElementById("authPanelHint");
+    dom.authPanelPassword = document.getElementById("authPanelPassword");
+    dom.authPanelSubmit = document.getElementById("authPanelSubmit");
+    dom.authPanelError = document.getElementById("authPanelError");
 
     dom.summaryIncome = document.getElementById("summaryIncome");
     dom.summaryExpenses = document.getElementById("summaryExpenses");
@@ -716,6 +890,7 @@
     dom.budgetPieCanvas = document.getElementById("budgetPie");
     dom.savingsLineCanvas = document.getElementById("savingsLine");
     dom.creditsBarCanvas = document.getElementById("creditsBar");
+    dom.creditsRemainingTotal = document.getElementById("creditsRemainingTotal");
 
     dom.monthlyTableBody = document.querySelector("#monthlyTable tbody");
   }
@@ -748,10 +923,10 @@
         btn.appendChild(label);
       } else {
         const img = document.createElement("img");
-        img.src = `photos/${opt.file}`;
-        img.alt = opt.label;
+        img.src = `photos/avatars/${opt.file}`;
+        img.alt = t(opt.labelKey);
         const label = document.createElement("span");
-        label.textContent = opt.label;
+        label.textContent = t(opt.labelKey);
         btn.appendChild(img);
         btn.appendChild(label);
       }
@@ -898,16 +1073,92 @@
       const profile = state.profiles.find(p => p.id === id);
       if (!profile) return;
 
-      if (hasProfilePassword(profile) && !sessionUnlocked.has(id)) {
-        const ok = await promptUnlockProfile(profile);
-        if (!ok) return;
-        sessionUnlocked.add(id);
-      }
-
+      state.pendingImport = null;
+      clearAuthPanel();
       state.activeProfileId = id;
       saveState();
       render();
     });
+
+    if (dom.authPanelSubmit && dom.authPanelPassword) {
+      dom.authPanelSubmit.addEventListener("click", async () => {
+        const pw = dom.authPanelPassword.value || "";
+        if (!pw || pw.length === 0) {
+          setAuthError(t("authErrEmptyPassword"));
+          return;
+        }
+
+        dom.authPanelSubmit.disabled = true;
+        dom.authPanelPassword.disabled = true;
+        setAuthError("");
+
+        if (authMode === "unlock") {
+          const selected = getSelectedProfile();
+          if (!selected) {
+            dom.authPanelSubmit.disabled = false;
+            dom.authPanelPassword.disabled = false;
+            return;
+          }
+          try {
+            const ok = await verifyProfilePassword(selected, pw);
+            if (!ok) {
+              setAuthError(t("authErrIncorrectPassword"));
+              return;
+            }
+            sessionUnlocked.add(selected.id);
+            clearAuthPanel();
+            render();
+            return;
+          } finally {
+            dom.authPanelSubmit.disabled = false;
+            dom.authPanelPassword.disabled = false;
+          }
+        }
+
+        if (authMode === "import") {
+          if (!state.pendingImport || !state.pendingImport.json) {
+            dom.authPanelSubmit.disabled = false;
+            dom.authPanelPassword.disabled = false;
+            return;
+          }
+          try {
+            const rawProfile = await importProfileFromJsonWithPassword(
+              state.pendingImport.json,
+              pw
+            );
+            const profile = normalizeProfile(rawProfile, { keepId: false });
+            state.profiles.push(profile);
+            state.activeProfileId = profile.id;
+            if (hasProfilePassword(profile)) {
+              sessionUnlocked.add(profile.id);
+            }
+            state.pendingImport = null;
+            saveState();
+            clearAuthPanel();
+            render();
+          } catch (e) {
+            console.error("Import failed:", e);
+            const msg = (e && e.message) || "";
+            if (/password\s+is\s+incorrect/i.test(msg)) {
+              setAuthError(t("authErrIncorrectPassword"));
+            } else if (/no\s+password\s+entered/i.test(msg)) {
+              setAuthError(t("authErrEmptyPassword"));
+            } else {
+              setAuthError(t("authErrImportFailed", { msg }));
+            }
+          } finally {
+            dom.authPanelSubmit.disabled = false;
+            dom.authPanelPassword.disabled = false;
+          }
+        }
+      });
+
+      dom.authPanelPassword.addEventListener("keydown", e => {
+        if (e.key === "Enter") {
+          dom.authPanelSubmit.click();
+        }
+      });
+    }
 
     if (dom.setProfilePasswordBtn) {
       dom.setProfilePasswordBtn.addEventListener("click", async () => {
@@ -1184,8 +1435,8 @@
     document.body.classList.toggle("theme-light", isLight);
     if (dom.themeToggleIcon) {
       dom.themeToggleIcon.src = isLight
-        ? "photos/icon-theme-dark.svg"
-        : "photos/icon-theme-light.svg";
+        ? "photos/icons/icon-theme-dark.svg"
+        : "photos/icons/icon-theme-light.svg";
     }
     try {
       localStorage.setItem(THEME_KEY, theme);
@@ -1221,6 +1472,49 @@
     return p;
   }
 
+  function getSelectedProfile() {
+    return state.profiles.find(p => p.id === state.activeProfileId) || null;
+  }
+
+  function isProfileUnlocked(profile) {
+    if (!profile) return false;
+    return !hasProfilePassword(profile) || sessionUnlocked.has(profile.id);
+  }
+
+  function setAuthError(message) {
+    if (dom.authPanelError) dom.authPanelError.textContent = message || "";
+  }
+
+  function clearAuthPanel() {
+    authMode = "none";
+    if (dom.authPanel) dom.authPanel.hidden = true;
+    if (dom.authPanelTitle) dom.authPanelTitle.textContent = "";
+    if (dom.authPanelHint) dom.authPanelHint.textContent = "";
+    if (dom.authPanelPassword) dom.authPanelPassword.value = "";
+    if (dom.authPanelSubmit) dom.authPanelSubmit.textContent = "";
+    setAuthError("");
+  }
+
+  function showUnlockPanel(profile) {
+    if (!dom.authPanel) return;
+    authMode = "unlock";
+    dom.authPanel.hidden = false;
+    dom.authPanelTitle.textContent = t("authLockedTitle");
+    dom.authPanelHint.textContent = t("authLockedHint", { name: profile.name || "Profile" });
+    dom.authPanelSubmit.textContent = t("authUnlockBtn");
+    setAuthError("");
+  }
+
+  function showImportPanel(name) {
+    if (!dom.authPanel) return;
+    authMode = "import";
+    dom.authPanel.hidden = false;
+    dom.authPanelTitle.textContent = t("authImportTitle");
+    dom.authPanelHint.textContent = t("authImportHint", { name: name || "Profile" });
+    dom.authPanelSubmit.textContent = t("authImportBtn");
+    setAuthError("");
+  }
+
   function loadState() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
@@ -1248,6 +1542,35 @@
     }
   }
 
+  function migrateAvatarId(avatarId) {
+    if (!avatarId || typeof avatarId !== "string") return null;
+    const id = avatarId.trim();
+    if (!id) return null;
+
+    // 2025-12: avatars 1..7 were removed, and 8..22 were renumbered to 1..15
+    const map = {
+      "avatar8.svg": "avatar1.svg",
+      "avatar9.svg": "avatar2.svg",
+      "avatar10.svg": "avatar3.svg",
+      "avatar11.svg": "avatar4.svg",
+      "avatar12.svg": "avatar5.svg",
+      "avatar13.svg": "avatar6.svg",
+      "avatar14.svg": "avatar7.svg",
+      "avatar15.svg": "avatar8.svg",
+      "avatar16.svg": "avatar9.svg",
+      "avatar17.svg": "avatar10.svg",
+      "avatar18.svg": "avatar11.svg",
+      "avatar19.svg": "avatar12.svg",
+      "avatar20.svg": "avatar13.svg",
+      "avatar21.svg": "avatar14.svg",
+      "avatar22.svg": "avatar15.svg"
+    };
+
+    if (map[id]) return map[id];
+    if (/^avatar[1-7]\.svg$/.test(id)) return null;
+    return id;
+  }
+
   function normalizeProfile(raw, { keepId } = {}) {
     const baseCurrency = (raw.currency || "EUR").toUpperCase();
     const displayCurrencyCode = (raw.displayCurrencyCode || raw.displayCurrency || baseCurrency).toUpperCase();
@@ -1256,7 +1579,7 @@
       id: keepId && raw.id ? raw.id : makeId("p"),
       name: raw.name || "Profile",
       currency: baseCurrency,
-      avatarId: raw.avatarId || null,
+      avatarId: migrateAvatarId(raw.avatarId) || null,
       displayCurrencyCode,
       lastRatesUpdate: typeof raw.lastRatesUpdate === "number" ? raw.lastRatesUpdate : 0,
       passwordHash: raw.passwordHash || null,
@@ -1352,9 +1675,10 @@
   }
 
   function render() {
-    const profile = getActiveProfile();
+    const selected = getSelectedProfile();
+    const profile = selected && isProfileUnlocked(selected) ? selected : null;
     renderProfiles();
-    renderHeader(profile);
+    renderHeader(profile, selected);
     renderCurrencies(profile);
     renderSummary(profile);
     renderIncomes(profile);
@@ -1390,7 +1714,7 @@
 
       if (p.avatarId) {
         const img = document.createElement("img");
-        img.src = `photos/${p.avatarId}`;
+        img.src = `photos/avatars/${p.avatarId}`;
         img.alt = p.name;
         avatar.appendChild(img);
       } else {
@@ -1419,8 +1743,79 @@
     }
   }
 
-  function renderHeader(profile) {
+  function setActiveHeaderAvatar(profileLike) {
+    if (!dom.activeProfileAvatar) return;
+
+    if (!profileLike) {
+      dom.activeProfileAvatar.hidden = true;
+      if (dom.activeProfileAvatarImg) {
+        dom.activeProfileAvatarImg.hidden = true;
+        dom.activeProfileAvatarImg.removeAttribute("src");
+        dom.activeProfileAvatarImg.alt = "";
+      }
+      if (dom.activeProfileAvatarFallback) {
+        dom.activeProfileAvatarFallback.hidden = false;
+        dom.activeProfileAvatarFallback.textContent = "Ø";
+      }
+      return;
+    }
+
+    dom.activeProfileAvatar.hidden = false;
+    const name = (profileLike.name || "?").toString();
+    const initial = name.trim().charAt(0).toUpperCase() || "?";
+
+    if (dom.activeProfileAvatarFallback) {
+      dom.activeProfileAvatarFallback.textContent = initial;
+    }
+
+    if (profileLike.avatarId && dom.activeProfileAvatarImg) {
+      dom.activeProfileAvatarImg.src = `photos/avatars/${profileLike.avatarId}`;
+      dom.activeProfileAvatarImg.alt = name;
+      dom.activeProfileAvatarImg.hidden = false;
+      if (dom.activeProfileAvatarFallback) dom.activeProfileAvatarFallback.hidden = true;
+    } else {
+      if (dom.activeProfileAvatarImg) {
+        dom.activeProfileAvatarImg.hidden = true;
+        dom.activeProfileAvatarImg.removeAttribute("src");
+        dom.activeProfileAvatarImg.alt = "";
+      }
+      if (dom.activeProfileAvatarFallback) dom.activeProfileAvatarFallback.hidden = false;
+    }
+  }
+
+  function renderHeader(profile, selectedProfile) {
+    if (state.pendingImport) {
+      setActiveHeaderAvatar(null);
+      dom.activeProfileName.textContent = t("importBtn");
+      dom.activeProfileMeta.textContent = "";
+      dom.exportProfileBtn.disabled = true;
+      dom.deleteProfileBtn.disabled = true;
+      if (dom.displayCurrencySelect) {
+        dom.displayCurrencySelect.innerHTML = "";
+      }
+      showImportPanel(state.pendingImport.profileName || "Profile");
+      return;
+    }
+
     if (!profile) {
+      if (selectedProfile && hasProfilePassword(selectedProfile)) {
+        setActiveHeaderAvatar(selectedProfile);
+        dom.activeProfileName.textContent = selectedProfile.name || t("noProfileSelected");
+        dom.activeProfileMeta.textContent = t("noProfileMeta");
+        dom.exportProfileBtn.disabled = true;
+        dom.deleteProfileBtn.disabled = true;
+        if (dom.displayCurrencySelect) {
+          dom.displayCurrencySelect.innerHTML = "";
+        }
+        showUnlockPanel(selectedProfile);
+        if (dom.summaryCumulative) {
+          dom.summaryCumulative.textContent = t("cumulativeSavedPrefix") + t("dash");
+        }
+        return;
+      }
+
+      clearAuthPanel();
+      setActiveHeaderAvatar(null);
       dom.activeProfileName.textContent = t("noProfileSelected");
       dom.activeProfileMeta.textContent = t("noProfileMeta");
       dom.exportProfileBtn.disabled = true;
@@ -1432,6 +1827,7 @@
         dom.summaryCumulative.textContent = t("cumulativeSavedPrefix") + t("dash");
       }
     } else {
+      setActiveHeaderAvatar(profile);
       dom.activeProfileName.textContent = profile.name;
       const lockInfo = hasProfilePassword(profile) ? t("headerLockUnlocked") : t("headerLockNone");
       const buildInfo =
@@ -1470,7 +1866,7 @@
 
       const icon = document.createElement("div");
       icon.className = "item__icon";
-      icon.appendChild(createIconImg("photos/icon-currency.svg", t("currencyAlt")));
+      icon.appendChild(createIconImg("photos/icons/icon-currency.svg", t("currencyAlt")));
 
       const body = document.createElement("div");
       body.className = "item__body";
@@ -1551,6 +1947,8 @@
       }
       return;
     }
+
+    clearAuthPanel();
 
     const now = new Date();
     const monthlyIncome = calcMonthlyIncome(profile, now);
@@ -1713,7 +2111,7 @@
 
       const icon = document.createElement("div");
       icon.className = "item__icon";
-      icon.appendChild(createIconImg("photos/icon-income.svg", t("incomeDefaultLabel")));
+      icon.appendChild(createIconImg("photos/icons/icon-income.svg", t("incomeDefaultLabel")));
 
       const body = document.createElement("div");
       body.className = "item__body";
@@ -1791,7 +2189,7 @@
       const icon = document.createElement("div");
       icon.className = "item__icon";
       icon.appendChild(
-        createIconImg(`photos/${metaCat.icon}`, categoryLabel)
+        createIconImg(`photos/icons/${metaCat.icon}`, categoryLabel)
       );
 
       const body = document.createElement("div");
@@ -1863,7 +2261,7 @@
 
       const icon = document.createElement("div");
       icon.className = "item__icon";
-      icon.appendChild(createIconImg("photos/icon-credit.svg", t("creditDefaultLabel")));
+      icon.appendChild(createIconImg("photos/icons/icon-credit.svg", t("creditDefaultLabel")));
 
       const body = document.createElement("div");
       body.className = "item__body";
@@ -2463,6 +2861,13 @@
       charts.creditsBar.data.labels = [];
       charts.creditsBar.data.datasets[0].data = [];
       charts.creditsBar.update();
+
+      if (dom.creditsRemainingTotal) {
+        const span = dom.creditsRemainingTotal.querySelector("span") || dom.creditsRemainingTotal;
+        span.textContent = "–";
+        dom.creditsRemainingTotal.classList.remove("chart-metric--neon");
+        dom.creditsRemainingTotal.style.removeProperty("--metric-color");
+      }
       return;
     }
 
@@ -2497,10 +2902,19 @@
     const now = new Date();
     const creditLabels = [];
     const creditData = [];
+    let totalBaseRemaining = 0;
+    let totalBasePayable = 0;
     profile.credits.forEach(cr => {
       const stats = getCreditStats(cr, now);
       const rateToBase = getCurrencyRate(profile, cr.currencyCode);
       const baseRemaining = stats.remainingVolume * rateToBase;
+      totalBaseRemaining += baseRemaining;
+
+      const totalInstallments = Number(cr.totalInstallments) || 0;
+      const monthlyRate = Number(cr.monthlyRate) || 0;
+      const basePayable = totalInstallments > 0 && monthlyRate > 0 ? totalInstallments * monthlyRate * rateToBase : 0;
+      totalBasePayable += basePayable;
+
       creditLabels.push(cr.name || t("creditDefaultLabel"));
       creditData.push(round2(baseRemaining / displayRate));
     });
@@ -2508,6 +2922,46 @@
     charts.creditsBar.data.labels = creditLabels;
     charts.creditsBar.data.datasets[0].data = creditData;
     charts.creditsBar.update();
+
+    if (dom.creditsRemainingTotal) {
+      const span = dom.creditsRemainingTotal.querySelector("span") || dom.creditsRemainingTotal;
+      span.textContent = t("creditsRemainingTotalToday", {
+        amount: formatBaseAsDisplay(profile, totalBaseRemaining)
+      });
+
+      // Fluorescent color changes as remaining approaches 0.
+      // Progress is based on remaining vs total payable (all credits).
+      const progress =
+        totalBasePayable > 0
+          ? clamp01(1 - totalBaseRemaining / totalBasePayable)
+          : totalBaseRemaining <= 0
+            ? 1
+            : 0;
+
+      const neonColor = pickNeonColorByProgress(progress);
+      dom.creditsRemainingTotal.classList.add("chart-metric--neon");
+      dom.creditsRemainingTotal.style.setProperty("--metric-color", neonColor);
+    }
+  }
+
+  function clamp01(x) {
+    const n = Number(x);
+    if (!isFinite(n)) return 0;
+    if (n < 0) return 0;
+    if (n > 1) return 1;
+    return n;
+  }
+
+  function pickNeonColorByProgress(progress01) {
+    // Uses existing palette accents used throughout the app.
+    // 0% progress (just started) -> danger red
+    // mid -> warning yellow
+    // near done -> success green
+    // 100% -> accent cyan
+    if (progress01 >= 0.999) return "#38bdf8";
+    if (progress01 >= 0.75) return "#4ade80";
+    if (progress01 >= 0.45) return "#facc15";
+    return "#f97373";
   }
 
   function hasProfilePassword(profile) {
@@ -2541,20 +2995,6 @@
       profile.passwordSalt
     );
     return hashBase64 === profile.passwordHash;
-  }
-
-  async function promptUnlockProfile(profile) {
-    if (!hasProfilePassword(profile)) return true;
-    const pw = prompt(
-      `This profile is password-protected.\nPlease enter the password for "${profile.name}":`
-    );
-    if (pw === null) return false;
-    const ok = await verifyProfilePassword(profile, pw);
-    if (!ok) {
-      alert("Password is incorrect.");
-      return false;
-    }
-    return true;
   }
 
   async function derivePasswordHash(password, saltBase64) {
@@ -2653,6 +3093,19 @@
       try {
         const text = reader.result;
         const json = JSON.parse(text);
+        if (
+          (json && json.type === "encrypted-profile" && json.ciphertext) ||
+          (json && json.ciphertext && json.salt && json.iv)
+        ) {
+          state.pendingImport = {
+            json,
+            profileName: json.profileName || json.name || "Profile"
+          };
+          clearAuthPanel();
+          render();
+          return;
+        }
+
         const rawProfile = await importProfileFromJson(json);
         const profile = normalizeProfile(rawProfile, { keepId: false });
         state.profiles.push(profile);
@@ -2662,7 +3115,6 @@
         }
         saveState();
         render();
-        alert(`Profile "${profile.name}" was imported.`);
       } catch (e) {
         console.error("Import failed:", e);
         alert("Import failed: " + e.message);
@@ -2673,22 +3125,18 @@
     reader.readAsText(file);
   }
 
-  async function importProfileFromJson(json) {
+  async function importProfileFromJsonWithPassword(json, password) {
     if (json && json.type === "encrypted-profile" && json.ciphertext) {
       if (!window.crypto || !window.crypto.subtle) {
         throw new Error(
           "Encrypted profile, but your browser does not support the Web Crypto API."
         );
       }
-      const pw = prompt(
-        `This profile is password-protected.\nPlease enter the password for "${json.profileName ||
-          "Profile"}":`
-      );
-      if (!pw) {
+      if (!password) {
         throw new Error("Import canceled — no password entered.");
       }
 
-      const { hashBase64 } = await derivePasswordHash(pw, json.passwordSalt);
+      const { hashBase64 } = await derivePasswordHash(password, json.passwordSalt);
       if (hashBase64 !== json.passwordHash) {
         throw new Error("Password is incorrect.");
       }
@@ -2718,29 +3166,33 @@
       return rawProfile;
     }
 
-    if (json && json.type === "plain-profile" && json.profile) {
-      return json.profile;
-    }
-
     if (json && json.ciphertext && json.salt && json.iv) {
       if (!window.crypto || !window.crypto.subtle) {
         throw new Error(
           "Encrypted profile from an older version; cryptographic functions not available."
         );
       }
-      const pw = prompt(
-        "This profile is from an older version and is encrypted.\nPlease enter the password:"
-      );
-      if (!pw) {
+      if (!password) {
         throw new Error("Import canceled — no password entered.");
       }
-      const data = await decryptLegacyExport(
-        pw,
-        json.salt,
-        json.iv,
-        json.ciphertext
-      );
+      const data = await decryptLegacyExport(password, json.salt, json.iv, json.ciphertext);
       return data.profile || data;
+    }
+
+    return importProfileFromJson(json);
+  }
+
+  async function importProfileFromJson(json) {
+    if (json && json.type === "encrypted-profile" && json.ciphertext) {
+      throw new Error("Password required for encrypted profile.");
+    }
+
+    if (json && json.type === "plain-profile" && json.profile) {
+      return json.profile;
+    }
+
+    if (json && json.ciphertext && json.salt && json.iv) {
+      throw new Error("Password required for encrypted profile.");
     }
 
     return json.profile || json;
