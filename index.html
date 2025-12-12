@@ -13,7 +13,7 @@
     <aside class="sidebar">
       <div class="sidebar__brand">
         <div class="brand-logo">
-          <img src="photos/logo-main.svg" alt="Kredit &amp; Budget Studio Logo" class="icon-img-logo" />
+          <img src="photos/icons/logo-main.svg" alt="Budget Studio logo" data-i18n-alt="logoAlt" class="icon-img-logo" />
         </div>
         <div>
           <h1>Kredit &amp; Budget Studio</h1>
@@ -97,10 +97,38 @@
     <main class="main">
       <header class="main-header">
         <div class="main-header__title">
-          <h2 id="activeProfileName">No profile selected</h2>
+          <div class="active-profile">
+            <div id="activeProfileAvatar" class="active-profile__avatar" hidden>
+              <span id="activeProfileAvatarFallback" aria-hidden="true">Ø</span>
+              <img id="activeProfileAvatarImg" alt="" hidden />
+            </div>
+            <h2 id="activeProfileName">No profile selected</h2>
+          </div>
           <p id="activeProfileMeta" class="muted">
             Create a profile first to manage credits and expenses.
           </p>
+
+          <div id="authPanel" class="card" hidden>
+            <div class="card__header">
+              <h3 id="authPanelTitle">Profile locked</h3>
+            </div>
+            <div class="card__body">
+              <p id="authPanelHint" class="muted small"></p>
+              <div class="form-row">
+                <input
+                  id="authPanelPassword"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Password"
+                  data-i18n-placeholder="authPasswordPlaceholder"
+                />
+                <button id="authPanelSubmit" type="button" class="btn btn--primary">
+                  Unlock
+                </button>
+              </div>
+              <p id="authPanelError" class="muted small" role="status" aria-live="polite"></p>
+            </div>
+          </div>
 
           <div class="display-currency">
             <span data-i18n="languageLabel">Language</span>
@@ -128,7 +156,7 @@
             <img
               id="themeToggleIcon"
               class="icon-img"
-              src="photos/icon-theme-dark.svg"
+              src="photos/icons/icon-theme-dark.svg"
               alt="Toggle theme"
               data-i18n-alt="themeToggleAlt"
             />
@@ -457,6 +485,7 @@
             <article class="card">
               <header class="card__header">
                 <h3 data-i18n="chartCreditsTitle">Kreditvolumen (Rest, Anzeige-Währung)</h3>
+                <div id="creditsRemainingTotal" class="chart-metric"><span>–</span></div>
               </header>
               <canvas id="creditsBar"></canvas>
             </article>
