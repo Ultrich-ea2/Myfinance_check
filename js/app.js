@@ -145,6 +145,7 @@
       authPasswordPlaceholder: "Password",
       authUnlockBtn: "Unlock",
       authImportBtn: "Import",
+      sessionTimerLabel: "Auto-lock in",
       authErrEmptyPassword: "Please enter a password.",
       authErrIncorrectPassword: "Password is incorrect.",
       authErrImportFailed: "Import failed: {msg}",
@@ -351,6 +352,7 @@
       authPasswordPlaceholder: "Mot de passe",
       authUnlockBtn: "Déverrouiller",
       authImportBtn: "Importer",
+      sessionTimerLabel: "Verrouillage dans",
       authErrEmptyPassword: "Veuillez saisir un mot de passe.",
       authErrIncorrectPassword: "Mot de passe incorrect.",
       authErrImportFailed: "Échec de l’import : {msg}",
@@ -559,6 +561,7 @@
       authPasswordPlaceholder: "Passwort",
       authUnlockBtn: "Entsperren",
       authImportBtn: "Importieren",
+      sessionTimerLabel: "Sperrt in",
       authErrEmptyPassword: "Bitte ein Passwort eingeben.",
       authErrIncorrectPassword: "Passwort ist falsch.",
       authErrImportFailed: "Import fehlgeschlagen: {msg}",
@@ -773,8 +776,14 @@
     pendingImport: null
   };
 
+  const UNLOCK_TTL_MS = 30 * 60 * 1000;
+
   const sessionUnlocked = new Set();
+  const sessionUnlockUntil = new Map();
   let authMode = "none"; // none | unlock | import
+  let unlockTargetId = null;
+  let sidebarUnlockProfileId = null;
+  let sidebarUnlockError = "";
   const dom = {};
   const charts = {
     budgetPie: null,
@@ -795,6 +804,13 @@
     applyI18n();
     render();
     startLiveNowTicker();
+    startSessionUnlockTicker();
+    if (dom.sidebarUnlockBackdrop) {
+      dom.sidebarUnlockBackdrop.addEventListener("click", () => {
+        closeSidebarUnlock();
+        render();
+      });
+    }
   }
 
   function startLiveNowTicker() {
@@ -805,6 +821,88 @@
       const profile = selected && isProfileUnlocked(selected) ? selected : null;
       updateCharts(profile);
     }, 60 * 1000);
+  }
+
+  function startSessionUnlockTicker() {
+    window.setInterval(() => {
+      const expiredAny = pruneExpiredUnlocks();
+      updateSessionTimerUI();
+      if (expiredAny) render();
+    }, 1000);
+  }
+
+  function markProfileUnlocked(profileId) {
+    if (!profileId) return;
+    sessionUnlocked.add(profileId);
+    sessionUnlockUntil.set(profileId, Date.now() + UNLOCK_TTL_MS);
+  }
+
+  function ensureUnlockExpiry(profileId) {
+    if (!profileId) return;
+    if (sessionUnlocked.has(profileId) && !sessionUnlockUntil.has(profileId)) {
+      sessionUnlockUntil.set(profileId, Date.now() + UNLOCK_TTL_MS);
+    }
+  }
+
+  function pruneExpiredUnlocks() {
+    const now = Date.now();
+    let changed = false;
+    for (const [profileId, until] of sessionUnlockUntil.entries()) {
+      if (typeof until === "number" && now >= until) {
+        sessionUnlockUntil.delete(profileId);
+        sessionUnlocked.delete(profileId);
+        changed = true;
+      }
+    }
+    return changed;
+  }
+
+  function formatMsAsMMSS(ms) {
+    const safe = Math.max(0, Math.floor(ms / 1000));
+    const m = Math.floor(safe / 60);
+    const s = safe % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  }
+
+  function pickTimerColorByRemaining(msRemaining) {
+    if (msRemaining <= 2 * 60 * 1000) return "var(--danger)";
+    if (msRemaining <= 10 * 60 * 1000) return "var(--warning)";
+    return "var(--accent)";
+  }
+
+  function updateSessionTimerUI(profile, selectedProfile) {
+    if (!dom.sessionTimer || !dom.sessionTimerValue || !dom.sessionTimerFill) return;
+
+    const selected = selectedProfile !== undefined ? selectedProfile : getSelectedProfile();
+    const active = selected || null;
+
+    if (!active || !hasProfilePassword(active) || !sessionUnlocked.has(active.id)) {
+      dom.sessionTimer.hidden = true;
+      return;
+    }
+
+    ensureUnlockExpiry(active.id);
+    const until = sessionUnlockUntil.get(active.id);
+    const remaining = Math.max(0, (until || 0) - Date.now());
+
+    if (remaining <= 0) {
+      sessionUnlockUntil.delete(active.id);
+      sessionUnlocked.delete(active.id);
+      dom.sessionTimer.hidden = true;
+      return;
+    }
+
+    const labelText = typeof t === "function" ? (t("sessionTimerLabel") || "") : "";
+    if (dom.sessionTimerLabel) {
+      dom.sessionTimerLabel.textContent = labelText || "Session lock in";
+    }
+    dom.sessionTimerValue.textContent = formatMsAsMMSS(remaining);
+
+    const ratio = Math.max(0, Math.min(1, remaining / UNLOCK_TTL_MS));
+    dom.sessionTimerFill.style.transform = `scaleX(${ratio})`;
+    dom.sessionTimer.style.setProperty("--timer-color", pickTimerColorByRemaining(remaining));
+
+    dom.sessionTimer.hidden = false;
   }
 
   function cacheDom() {
@@ -844,6 +942,21 @@
     dom.authPanelPassword = document.getElementById("authPanelPassword");
     dom.authPanelSubmit = document.getElementById("authPanelSubmit");
     dom.authPanelError = document.getElementById("authPanelError");
+
+    dom.sessionTimer = document.getElementById("sessionTimer");
+    dom.sessionTimerLabel = document.getElementById("sessionTimerLabel");
+    dom.sessionTimerValue = document.getElementById("sessionTimerValue");
+    dom.sessionTimerFill = document.getElementById("sessionTimerFill");
+
+    dom.sidebarUnlockBackdrop = document.getElementById("sidebarUnlockBackdrop");
+
+    dom.unlockModal = document.getElementById("unlockModal");
+    dom.unlockModalCloseBtn = document.getElementById("unlockModalCloseBtn");
+    dom.unlockModalTitle = document.getElementById("unlockModalTitle");
+    dom.unlockModalHint = document.getElementById("unlockModalHint");
+    dom.unlockModalPassword = document.getElementById("unlockModalPassword");
+    dom.unlockModalSubmit = document.getElementById("unlockModalSubmit");
+    dom.unlockModalError = document.getElementById("unlockModalError");
 
     dom.summaryIncome = document.getElementById("summaryIncome");
     dom.summaryExpenses = document.getElementById("summaryExpenses");
@@ -995,7 +1108,7 @@
 
       state.profiles.push(profile);
       state.activeProfileId = profile.id;
-      sessionUnlocked.add(profile.id);
+      markProfileUnlocked(profile.id);
 
       dom.profileForm.reset();
       dom.profileCurrencySelect.value = currency;
@@ -1063,10 +1176,52 @@
     document.addEventListener("keydown", e => {
       if (e.key === "Escape") {
         closeAvatarModal();
+        closeSidebarUnlock();
+        closeUnlockModal();
+        render();
       }
     });
 
     dom.profileList.addEventListener("click", async e => {
+      const unlockBtn = e.target.closest("button[data-action='sidebar-unlock']");
+      if (unlockBtn) {
+        const li = unlockBtn.closest("li[data-profile-id]");
+        const id = li ? li.dataset.profileId : null;
+        const profile = id ? state.profiles.find(p => p.id === id) : null;
+        if (!profile) return;
+
+        const input = li ? li.querySelector(".profile-unlock__input") : null;
+        const pw = input ? input.value || "" : "";
+        if (!pw || pw.length === 0) {
+          sidebarUnlockProfileId = profile.id;
+          sidebarUnlockError = t("authErrEmptyPassword");
+          render();
+          return;
+        }
+
+        unlockBtn.disabled = true;
+        if (input) input.disabled = true;
+        sidebarUnlockError = "";
+
+        try {
+          const ok = await verifyProfilePassword(profile, pw);
+          if (!ok) {
+            sidebarUnlockProfileId = profile.id;
+            sidebarUnlockError = t("authErrIncorrectPassword");
+            render();
+            return;
+          }
+
+          markProfileUnlocked(profile.id);
+          closeSidebarUnlock();
+          render();
+        } finally {
+          unlockBtn.disabled = false;
+          if (input) input.disabled = false;
+        }
+        return;
+      }
+
       const button = e.target.closest("button[data-profile-id]");
       if (!button) return;
       const id = button.dataset.profileId;
@@ -1076,8 +1231,26 @@
       state.pendingImport = null;
       clearAuthPanel();
       state.activeProfileId = id;
+
+      if (hasProfilePassword(profile) && !sessionUnlocked.has(profile.id)) {
+        sidebarUnlockProfileId = profile.id;
+        sidebarUnlockError = "";
+      } else {
+        closeSidebarUnlock();
+      }
+
       saveState();
       render();
+    });
+
+    dom.profileList.addEventListener("keydown", e => {
+      if (e.key !== "Enter") return;
+      const input = e.target;
+      if (!input || !input.classList || !input.classList.contains("profile-unlock__input")) return;
+      const li = input.closest("li[data-profile-id]");
+      if (!li) return;
+      const btn = li.querySelector("button[data-action='sidebar-unlock']");
+      if (btn) btn.click();
     });
 
     if (dom.authPanelSubmit && dom.authPanelPassword) {
@@ -1105,7 +1278,7 @@
               setAuthError(t("authErrIncorrectPassword"));
               return;
             }
-            sessionUnlocked.add(selected.id);
+            markProfileUnlocked(selected.id);
             clearAuthPanel();
             render();
             return;
@@ -1130,10 +1303,11 @@
             state.profiles.push(profile);
             state.activeProfileId = profile.id;
             if (hasProfilePassword(profile)) {
-              sessionUnlocked.add(profile.id);
+              markProfileUnlocked(profile.id);
             }
             state.pendingImport = null;
             saveState();
+            closeSidebarUnlock();
             clearAuthPanel();
             render();
           } catch (e) {
@@ -1182,7 +1356,7 @@
           return;
         }
         await setProfilePassword(profile, newPw);
-        sessionUnlocked.add(profile.id);
+        markProfileUnlocked(profile.id);
         saveState();
         alert(t("okPasswordUpdated"));
         render();
@@ -1485,6 +1659,10 @@
     if (dom.authPanelError) dom.authPanelError.textContent = message || "";
   }
 
+  function setUnlockModalError(message) {
+    if (dom.unlockModalError) dom.unlockModalError.textContent = message || "";
+  }
+
   function clearAuthPanel() {
     authMode = "none";
     if (dom.authPanel) dom.authPanel.hidden = true;
@@ -1503,6 +1681,34 @@
     dom.authPanelHint.textContent = t("authLockedHint", { name: profile.name || "Profile" });
     dom.authPanelSubmit.textContent = t("authUnlockBtn");
     setAuthError("");
+  }
+
+  function openUnlockModal(profile) {
+    if (!dom.unlockModal) return;
+    unlockTargetId = profile ? profile.id : null;
+    authMode = "unlock";
+    if (dom.unlockModalTitle) dom.unlockModalTitle.textContent = t("authLockedTitle");
+    if (dom.unlockModalHint)
+      dom.unlockModalHint.textContent = t("authLockedHint", { name: (profile && profile.name) || "Profile" });
+    setUnlockModalError("");
+    dom.unlockModal.hidden = false;
+    if (dom.unlockModalPassword) {
+      dom.unlockModalPassword.value = "";
+      setTimeout(() => dom.unlockModalPassword && dom.unlockModalPassword.focus(), 30);
+    }
+  }
+
+  function closeUnlockModal() {
+    authMode = authMode === "unlock" ? "none" : authMode;
+    unlockTargetId = null;
+    if (dom.unlockModal) dom.unlockModal.hidden = true;
+    if (dom.unlockModalPassword) dom.unlockModalPassword.value = "";
+    setUnlockModalError("");
+  }
+
+  function closeSidebarUnlock() {
+    sidebarUnlockProfileId = null;
+    sidebarUnlockError = "";
   }
 
   function showImportPanel(name) {
@@ -1675,10 +1881,13 @@
   }
 
   function render() {
+    pruneExpiredUnlocks();
     const selected = getSelectedProfile();
     const profile = selected && isProfileUnlocked(selected) ? selected : null;
     renderProfiles();
     renderHeader(profile, selected);
+    updateSessionTimerUI(profile, selected);
+    renderSidebarUnlockBackdrop();
     renderCurrencies(profile);
     renderSummary(profile);
     renderIncomes(profile);
@@ -1686,6 +1895,14 @@
     renderCredits(profile);
     renderMonthlyTable(profile);
     updateCharts(profile);
+  }
+
+  function renderSidebarUnlockBackdrop() {
+    if (!dom.sidebarUnlockBackdrop) return;
+    dom.sidebarUnlockBackdrop.hidden = !sidebarUnlockProfileId;
+    try {
+      document.body.classList.toggle("sidebar-unlock-open", !!sidebarUnlockProfileId);
+    } catch (e) {}
   }
 
   function renderProfiles() {
@@ -1703,6 +1920,11 @@
       li.className =
         "profile-list__item" +
         (p.id === state.activeProfileId ? " profile-list__item--active" : "");
+      li.dataset.profileId = p.id;
+
+      if (sidebarUnlockProfileId && p.id === sidebarUnlockProfileId) {
+        li.className += " profile-list__item--unlock-open";
+      }
 
       const button = document.createElement("button");
       button.type = "button";
@@ -1739,6 +1961,56 @@
       button.appendChild(avatar);
       button.appendChild(meta);
       li.appendChild(button);
+
+      if (hasProfilePassword(p) && !sessionUnlocked.has(p.id)) {
+        const panel = document.createElement("div");
+        panel.className = "profile-unlock";
+
+        const inner = document.createElement("div");
+        inner.className = "profile-unlock__inner";
+
+        const hint = document.createElement("p");
+        hint.className = "profile-unlock__hint muted small";
+        hint.textContent = t("authLockedHint", { name: p.name || "Profile" });
+
+        const row = document.createElement("div");
+        row.className = "profile-unlock__row";
+
+        const input = document.createElement("input");
+        input.type = "password";
+        input.autocomplete = "current-password";
+        input.className = "profile-unlock__input";
+        input.placeholder = t("authPasswordPlaceholder");
+
+        const submit = document.createElement("button");
+        submit.type = "button";
+        submit.className = "btn btn--primary";
+        submit.dataset.action = "sidebar-unlock";
+        submit.textContent = t("authUnlockBtn");
+
+        row.appendChild(input);
+        row.appendChild(submit);
+
+        const err = document.createElement("p");
+        err.className = "profile-unlock__error muted small";
+        err.textContent =
+          sidebarUnlockProfileId === p.id && sidebarUnlockError ? sidebarUnlockError : "";
+
+        inner.appendChild(hint);
+        inner.appendChild(row);
+        inner.appendChild(err);
+        panel.appendChild(inner);
+        li.appendChild(panel);
+
+        if (sidebarUnlockProfileId === p.id) {
+          setTimeout(() => {
+            try {
+              input.focus();
+            } catch (e) {}
+          }, 0);
+        }
+      }
+
       dom.profileList.appendChild(li);
     }
   }
@@ -1807,7 +2079,8 @@
         if (dom.displayCurrencySelect) {
           dom.displayCurrencySelect.innerHTML = "";
         }
-        showUnlockPanel(selectedProfile);
+        // Unlock UI is handled inline in the sidebar profile list.
+        clearAuthPanel();
         if (dom.summaryCumulative) {
           dom.summaryCumulative.textContent = t("cumulativeSavedPrefix") + t("dash");
         }
@@ -3101,6 +3374,7 @@
             json,
             profileName: json.profileName || json.name || "Profile"
           };
+          closeSidebarUnlock();
           clearAuthPanel();
           render();
           return;
@@ -3111,8 +3385,9 @@
         state.profiles.push(profile);
         state.activeProfileId = profile.id;
         if (hasProfilePassword(profile)) {
-          sessionUnlocked.add(profile.id);
+          markProfileUnlocked(profile.id);
         }
+        closeSidebarUnlock();
         saveState();
         render();
       } catch (e) {
