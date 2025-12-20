@@ -10,6 +10,7 @@
   const STORAGE_KEY = "kreditDashboard_v2";
   const THEME_KEY = "kreditDashboard_theme";
   const LANG_KEY = "kreditDashboard_lang";
+  // Note: exchangerate.host has become unreliable/paid for many users; we use a fallback chain.
   const FX_API_URL = "https://api.exchangerate.host/latest";
 
   const I18N = {
@@ -2711,34 +2712,121 @@
 
     if (!codes.length) return;
 
-    const symbols = codes.join(",");
-    const url = `${FX_API_URL}?base=${encodeURIComponent(
-      base
-    )}&symbols=${symbols}`;
-
     try {
-      const res = await fetch(url);
-      if (!res.ok) throw new Error("HTTP " + res.status);
-      const data = await res.json();
-      if (!data || !data.rates) return;
+      const rates = await fetchLiveFxRates(base, codes);
+      if (!rates) return;
 
+      let updatedAny = false;
       profile.currencies.forEach(cur => {
-        if (cur.code.toUpperCase() === base) {
+        const code = cur.code.toUpperCase();
+        if (code === base) {
           cur.rateToBase = 1;
           return;
         }
-        const r = data.rates[cur.code.toUpperCase()];
-        if (typeof r === "number" && r > 0) {
+        const r = rates[code];
+        if (typeof r === "number" && isFinite(r) && r > 0) {
+          // API providers return "1 base = r quote".
+          // Our model stores "1 quote = rateToBase base".
           cur.rateToBase = 1 / r;
+          updatedAny = true;
         }
       });
 
-      profile.lastRatesUpdate = Date.now();
-      saveState();
-      render();
+      if (updatedAny) {
+        profile.lastRatesUpdate = Date.now();
+        saveState();
+        render();
+      }
     } catch (e) {
       console.error("Failed to load exchange rates:", e);
     }
+  }
+
+  async function fetchJsonWithTimeout(url, timeoutMs) {
+    const controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+    const t = controller
+      ? window.setTimeout(() => {
+          try {
+            controller.abort();
+          } catch (e) {}
+        }, timeoutMs)
+      : null;
+
+    try {
+      const res = await fetch(url, controller ? { signal: controller.signal } : undefined);
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      return await res.json();
+    } finally {
+      if (t) window.clearTimeout(t);
+    }
+  }
+
+  // Returns an object mapping code -> (1 base = r code)
+  async function fetchLiveFxRates(base, symbols) {
+    const baseUpper = (base || "EUR").toUpperCase();
+    const wanted = Array.isArray(symbols)
+      ? symbols.map(s => (s || "").toUpperCase()).filter(Boolean)
+      : [];
+
+    // Provider 1: open.er-api.com (broad currency coverage + simple response)
+    try {
+      const url = `https://open.er-api.com/v6/latest/${encodeURIComponent(baseUpper)}`;
+      const data = await fetchJsonWithTimeout(url, 9000);
+      const map = (data && (data.rates || data.conversion_rates)) || null;
+      if (data && data.result === "success" && map && typeof map === "object") {
+        const out = {};
+        wanted.forEach(code => {
+          const r = map[code];
+          if (typeof r === "number" && isFinite(r) && r > 0) out[code] = r;
+        });
+        if (Object.keys(out).length) return out;
+      }
+    } catch (e) {
+      console.warn("FX provider open.er-api failed:", e);
+    }
+
+    // Provider 2: frankfurter.app (ECB-based; may not support all currencies)
+    try {
+      const to = wanted.join(",");
+      const url = `https://api.frankfurter.app/latest?from=${encodeURIComponent(
+        baseUpper
+      )}&to=${encodeURIComponent(to)}`;
+      const data = await fetchJsonWithTimeout(url, 9000);
+      const map = data && data.rates;
+      if (data && map && typeof map === "object") {
+        const out = {};
+        wanted.forEach(code => {
+          const r = map[code];
+          if (typeof r === "number" && isFinite(r) && r > 0) out[code] = r;
+        });
+        if (Object.keys(out).length) return out;
+      }
+    } catch (e) {
+      console.warn("FX provider frankfurter failed:", e);
+    }
+
+    // Provider 3: exchangerate.host (kept for compatibility; can fail for many users)
+    try {
+      const symbols = wanted.join(",");
+      const url = `${FX_API_URL}?base=${encodeURIComponent(
+        baseUpper
+      )}&symbols=${encodeURIComponent(symbols)}`;
+      const data = await fetchJsonWithTimeout(url, 9000);
+      const map = data && data.rates;
+      if (data && map && typeof map === "object") {
+        const out = {};
+        wanted.forEach(code => {
+          const r = map[code];
+          if (typeof r === "number" && isFinite(r) && r > 0) out[code] = r;
+        });
+        if (Object.keys(out).length) return out;
+      }
+    } catch (e) {
+      console.warn("FX provider exchangerate.host failed:", e);
+    }
+
+    // All providers failed -> keep existing rates (offline fallback remains in getOfflineRateToBase)
+    return null;
   }
 
   function isOnceInMonth(startDateLike, monthDate) {
