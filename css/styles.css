@@ -187,6 +187,18 @@ body .icon-img-logo {
   background: radial-gradient(circle at top left, #020617 0, #020617 80%, #000 100%);
 }
 
+/* Sidebar unlock: prevent hover transforms causing flicker/stacking issues */
+.card--sidebar:hover {
+  transform: none;
+  box-shadow: none;
+}
+
+body.sidebar-unlock-open .card:hover,
+body.sidebar-unlock-open .btn--primary:hover,
+body.sidebar-unlock-open .item:hover {
+  transform: none;
+}
+
 @keyframes cardFadeIn {
   from {
     opacity: 0;
@@ -442,6 +454,72 @@ input::placeholder {
   min-width: 80px;
 }
 
+/* Session unlock timer */
+
+.session-timer {
+  --timer-color: var(--accent);
+  margin-top: 10px;
+  max-width: 520px;
+  border-radius: 16px;
+  padding: 10px 12px;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background:
+    radial-gradient(circle at 20% 0%, rgba(255, 255, 255, 0.08), transparent 55%),
+    linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(15, 23, 42, 0.75));
+  box-shadow:
+    0 12px 34px rgba(15, 23, 42, 0.75),
+    0 0 20px color-mix(in srgb, var(--timer-color) 35%, transparent);
+}
+
+.session-timer__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.session-timer__label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.session-timer__value {
+  font-variant-numeric: tabular-nums;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--text);
+  text-shadow: 0 0 16px color-mix(in srgb, var(--timer-color) 45%, transparent);
+}
+
+.session-timer__bar {
+  margin-top: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.14);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  overflow: hidden;
+}
+
+.session-timer__fill {
+  height: 100%;
+  width: 100%;
+  border-radius: 999px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--timer-color) 90%, #ffffff 10%),
+    var(--timer-color)
+  );
+  box-shadow: 0 0 16px color-mix(in srgb, var(--timer-color) 55%, transparent);
+  transform-origin: left center;
+  transition: transform 0.25s linear;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .session-timer__fill {
+    transition: none;
+  }
+}
+
 /* Avatar Picker */
 
 .avatar-picker {
@@ -535,6 +613,11 @@ input::placeholder {
   backdrop-filter: blur(4px);
 }
 
+.modal__backdrop--strong {
+  background: rgba(10, 12, 24, 0.65);
+  backdrop-filter: blur(10px);
+}
+
 .modal__content {
   position: relative;
   max-width: 420px;
@@ -544,6 +627,24 @@ input::placeholder {
   border: 1px solid rgba(148, 163, 184, 0.5);
   box-shadow: 0 30px 80px rgba(15, 23, 42, 0.9);
   padding: 16px 18px 14px;
+}
+
+.modal__content--auth {
+  max-width: 420px;
+  animation: authSlideIn 0.28s ease;
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.75), 0 0 32px rgba(56, 189, 248, 0.25);
+}
+
+@keyframes authSlideIn {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
 }
 
 .modal__header {
@@ -747,6 +848,22 @@ input::placeholder {
   gap: 6px;
 }
 
+.sidebar-unlock-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  background: rgba(10, 12, 24, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  will-change: opacity, backdrop-filter;
+  transform: translateZ(0);
+  pointer-events: auto;
+}
+
+.sidebar-unlock-backdrop[hidden] {
+  display: none;
+}
+
 .profile-list__item button {
   width: 100%;
   border-radius: 999px;
@@ -758,6 +875,65 @@ input::placeholder {
   gap: 8px;
   cursor: pointer;
   color: inherit;
+}
+
+.profile-list__item--unlock-open {
+  position: relative;
+  z-index: 901;
+  isolation: isolate;
+}
+
+.profile-unlock {
+  margin: 0;
+  border-radius: 18px;
+  border: 1px solid rgba(56, 189, 248, 0.35);
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.96), rgba(15, 23, 42, 0.85));
+  box-shadow: 0 18px 45px rgba(15, 23, 42, 0.85), 0 0 28px rgba(56, 189, 248, 0.18);
+  overflow: hidden;
+  max-height: 0;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: max-height 0.25s ease, opacity 0.2s ease, transform 0.25s ease;
+  pointer-events: none;
+  position: relative;
+  z-index: 2;
+}
+
+.profile-list__item--unlock-open .profile-unlock {
+  margin: 6px 0 0;
+  max-height: 160px;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.profile-list__item--unlock-open button {
+  position: relative;
+  z-index: 1;
+}
+
+.profile-unlock__inner {
+  padding: 10px 10px 8px;
+}
+
+.profile-unlock__hint {
+  margin: 0 0 8px;
+}
+
+.profile-unlock__row {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.profile-unlock__row input {
+  flex: 1;
+  min-width: 140px;
+}
+
+.profile-unlock__error {
+  margin: 8px 0 0;
 }
 
 .profile-list__item--active button {
