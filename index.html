@@ -108,6 +108,16 @@
             Create a profile first to manage credits and expenses.
           </p>
 
+          <div id="sessionTimer" class="session-timer" hidden>
+            <div class="session-timer__top">
+              <span id="sessionTimerLabel" class="session-timer__label" data-i18n="sessionTimerLabel">Auto-lock in</span>
+              <span id="sessionTimerValue" class="session-timer__value">30:00</span>
+            </div>
+            <div class="session-timer__bar" aria-hidden="true">
+              <div id="sessionTimerFill" class="session-timer__fill"></div>
+            </div>
+          </div>
+
           <div id="authPanel" class="card" hidden>
             <div class="card__header">
               <h3 id="authPanelTitle">Profile locked</h3>
@@ -533,5 +543,8 @@
       </div>
     </div>
   </div>
+
+  <!-- Sidebar Unlock Backdrop (Blur) -->
+  <div id="sidebarUnlockBackdrop" class="sidebar-unlock-backdrop" hidden></div>
 </body>
 </html>
